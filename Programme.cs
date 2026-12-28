@@ -52,7 +52,7 @@ static IResult Json(string s) => Results.Text(s, "application/json", Encoding.UT
 static async Task<string> Lu(HttpRequest r, string champ) { using var q = await JsonDocument.ParseAsync(r.Body); return q.RootElement.GetProperty(champ).GetString() ?? ""; }
 
 app.MapGet("/api/ici", () => Json($"{{\"actuelle\":\"{MiseAJour.Version}\"}}"));
-app.MapGet("/api/etat", () => Json($"{{\"version\":\"{MiseAJour.Version}\",\"theme\":{Texte(Reglages.Lire("theme"))},\"langue\":{Texte(Reglages.Lire("langue"))},\"derniere\":{Texte(Reglages.Page(Reglages.Lire("derniere")))},\"outils\":{{\"save-editor\":{Oui(Liaison.Present("save-editor"))},\"mod-settings\":{Oui(Liaison.Present("mod-settings"))}}},\"mods\":["
+app.MapGet("/api/etat", () => Json($"{{\"version\":\"{MiseAJour.Version}\",\"theme\":{Texte(Reglages.Lire("theme"))},\"langue\":{Texte(Reglages.Lire("langue"))},\"derniere\":{Texte(Reglages.Page(Reglages.Lire("derniere")))},\"outils\":{{\"save-editor\":{Oui(Liaison.Present("save-editor"))},\"mod-settings\":{Oui(Liaison.Present("mod-settings"))}}},\"profil\":{(Liaison.Profil() is { } pr ? $"{{\"pseudo\":{Texte(pr.Pseudo)},\"version\":{pr.Version}}}" : "null")},\"mods\":["
     + string.Join(",", Jeu.Mods(dossierJeu).Select(m => $"{{\"dossier\":{Texte(m.Dossier)},\"nom\":{Texte(m.Nom)},\"actif\":{Oui(m.Actif)}}}")) + "]}"));
 app.MapPost("/api/theme", async (HttpRequest r) =>
 {
@@ -66,6 +66,8 @@ app.MapPost("/api/langue", async (HttpRequest r) =>
 });
 app.MapPost("/api/derniere", async (HttpRequest r) => { string p = Reglages.Page(await Lu(r, "page")); lock (verrou) Reglages.Ecrire("derniere", p); return Json("{}"); });
 app.MapPost("/api/outil", async (HttpRequest r) => { string o = await Lu(r, "outil"); lock (verrou) return Json("{\"etat\":\"" + Liaison.Ouvrir(o) + "\"}"); });
+app.MapGet("/api/avatar", () => Liaison.Avatar() is { } i ? Results.Bytes(i, "image/png") : Results.NoContent());
+app.MapPost("/api/profil", () => { lock (verrou) return Json("{\"etat\":\"" + Liaison.Ouvrir("launcher", "profil") + "\"}"); });
 app.MapGet("/api/version", async () =>
 {
     var m = await MiseAJour.Chercher();

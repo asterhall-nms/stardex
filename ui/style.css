@@ -29,6 +29,8 @@ kbd{font:600 13px "Red Hat Text","Segoe UI",sans-serif;border:1px solid var(--li
 #page>*{max-width:1320px}.sous{color:var(--soft);margin-top:6px}.titre{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 
 /* Accueil et listes */
+.rond{display:block;border-radius:50%;object-fit:cover;flex:none}#moi{width:44px;padding:0;border-radius:50%}#moi .rond{width:32px;height:32px;box-shadow:0 0 0 1.5px #ffffff70}
+.salut{display:flex;align-items:center;gap:20px}.salut h1{overflow-wrap:anywhere}.salut .rond{width:68px;height:68px;margin:4px;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--on)}
 .bloc{margin-top:30px}.bloc>h2{margin-bottom:12px}
 .cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
 .fiche{display:flex;gap:14px;align-items:center;background:var(--panel);border:1px solid transparent;border-radius:12px;padding:16px;color:var(--ink);text-decoration:none}.fiche:hover{border-color:var(--on)}.fiche b{display:block;font:700 17px/1.2 var(--titre)}.fiche span span{display:block;font-size:15px;line-height:1.4;color:var(--soft);margin-top:4px}.fiche .tag{margin-top:8px;display:inline-block;color:var(--onink);font-size:13px}
