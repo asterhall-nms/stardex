@@ -1,54 +1,54 @@
 // Le lecteur de montages : une vue 3D, un pas à pas, tous les cas et « À toi de jouer ». Une seule vue 3D existe ; elle passe d'une page à l'autre.
 const Lecteur=(()=>{
  const base=k=>k.replace('-isole',''),P=id=>creerPortes.PORTES[id],TX=()=>creerPortes.TEXTES;
- let v3=null,charge=null,actuel=null;const vue=document.createElement('div');vue.className='vue';vue.innerHTML='<div class="attente">Chargement des modèles du jeu…</div><div class="legende" aria-live="polite" hidden></div>';
+ let v3=null,charge=null,actuel=null;const vue=document.createElement('div');vue.className='vue';vue.innerHTML='<div class="attente"></div><div class="legende" aria-live="polite" hidden></div>';
  const options={fige:true,surChangement:s=>actuel?.change(s)};
  const script=u=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>ko(Error(u));document.head.append(s)});
  // Les modèles pèsent 7 Mo : ils ne sont lus qu'à la première vue 3D.
- const ouvrir3D=()=>charge??=(async()=>{try{await script('three.min.js');await script('modeles.js');const v=creerPortes(vue,{MOD:MODELES.MOD,TEX:MODELES.TEX},options);await v.pret;v3=v;actuel?.pret()}catch(e){console.error(e);vue.querySelector('.attente').textContent='La vue 3D n’a pas pu s’ouvrir. Le tableau et le câblage restent valables.'}})();
+ const ouvrir3D=()=>charge??=(async()=>{vue.querySelector('.attente').textContent=$t`Chargement des modèles du jeu…`;try{await script('three.min.js');await script('modeles.js');const v=creerPortes(vue,{MOD:MODELES.MOD,TEX:MODELES.TEX},options);await v.pret;v3=v;actuel?.pret()}catch(e){console.error(e);vue.querySelector('.attente').textContent=$t`La vue 3D n’a pas pu s’ouvrir. Le tableau et le câblage restent valables.`}})();
 
  function fermer(){actuel?.arreter();actuel=null;options.fige=true;vue.remove()}
 
  // ids : montages proposés. Avec plusieurs, une rangée de boutons permet d'en changer. surChoix(id) prévient la page.
  function creer(zone,ids,{id=ids[0],surChoix}={}){
   fermer();
-  zone.innerHTML=`${ids.length>1?`<div class="choix" role="group" aria-label="Montage">${ids.map(k=>`<button class="btn" data-k="${k}">${MONTAGES[k][0]}</button>`).join('')}</div>`:''}
+  zone.innerHTML=`${ids.length>1?`<div class="choix" role="group" aria-label="${$t`Montage`}">${ids.map(k=>`<button class="btn" data-k="${k}">${MONTAGES[k][0]}</button>`).join('')}</div>`:''}
   <div class="scene"><div><div class="place"></div>
-   <div class="ctl"><button class="btn go" data-a="lire"></button><button class="btn carre" data-a="prec" aria-label="Étape précédente">${ic('arrow-left')}</button><button class="btn carre" data-a="suiv" aria-label="Étape suivante">${ic('arrow-right')}</button><div class="frise" role="group" aria-label="Étapes"></div></div>
-   <div class="ctl"><span class="commandes"></span><span class="fin"><button class="btn carre" data-a="moins" aria-label="Dézoomer">${ic('minus')}</button><button class="btn carre" data-a="plus" aria-label="Zoomer">${ic('plus')}</button><button class="btn carre" data-a="centre" aria-label="Recentrer la vue">${ic('refresh')}</button></span></div>
+   <div class="ctl"><button class="btn go" data-a="lire"></button><button class="btn carre" data-a="prec" aria-label="${$t`Étape précédente`}">${ic('arrow-left')}</button><button class="btn carre" data-a="suiv" aria-label="${$t`Étape suivante`}">${ic('arrow-right')}</button><div class="frise" role="group" aria-label="${$t`Étapes`}"></div></div>
+   <div class="ctl"><span class="commandes"></span><span class="fin"><button class="btn carre" data-a="moins" aria-label="${$t`Dézoomer`}">${ic('minus')}</button><button class="btn carre" data-a="plus" aria-label="${$t`Zoomer`}">${ic('plus')}</button><button class="btn carre" data-a="centre" aria-label="${$t`Recentrer la vue`}">${ic('refresh')}</button></span></div>
    <p class="etat" aria-live="polite"></p></div>
-  <div class="cote"><section class="carte"><h2 class="intitule"></h2><p class="effet"></p><div class="seg versions" role="group" aria-label="Version du montage"><button data-v="">Simple</button><button data-v="-isole">Isolée</button></div><p class="quand"></p><p class="essai"></p></section>
-   <section class="carte defi"><h2>À toi de jouer</h2><ul></ul></section>
-   <section class="carte"><h2>Le câblage</h2><ol class="fils"></ol></section>
-   <section class="carte"><h2>Tous les cas</h2><table class="cas"></table></section></div></div>`;
+  <div class="cote"><section class="carte"><h2 class="intitule"></h2><p class="effet"></p><div class="seg versions" role="group" aria-label="${$t`Version du montage`}"><button data-v="">${$t`Simple`}</button><button data-v="-isole">${$t`Isolée`}</button></div><p class="quand"></p><p class="essai"></p></section>
+   <section class="carte defi"><h2>${$t`À toi de jouer`}</h2><ul></ul></section>
+   <section class="carte"><h2>${$t`Le câblage`}</h2><ol class="fils"></ol></section>
+   <section class="carte"><h2>${$t`Tous les cas`}</h2><table class="cas"></table></section></div></div>`;
   const q=s=>zone.querySelector(s),leg=vue.querySelector('.legende');q('.place').replaceWith(vue);
   const depart=k=>Object.fromEntries(P(k).entrees.map(n=>[n,!DEFIS[k]&&creerPortes.genre(k,n)!=='BTN']));
   let e={id,v:depart(id)},sorties=creerPortes.calculer(id,e.v).sorties,pas=null,joue=false,minuteur=0,attente=0,enCours=false,faits=[];
-  const nomE=n=>({SOL:'Panneau solaire',PROX:'Proximité',BAT:'Secteur'})[creerPortes.genre(e.id,n)]||n,etatE=(n,v)=>TX().etats[creerPortes.genre(e.id,n)][v?1:0];
-  const porte=i=>P(e.id).sorties[i][3]==='PORTE',nomS=i=>(porte(i)?'Porte':'Lampe')+(P(e.id).sorties.length>1?' '+(i+1):''),etatS=(i,v)=>TX().etats[P(e.id).sorties[i][3]][v?1:0];
+  const nomE=n=>({SOL:$t`Panneau solaire`,PROX:$t`Proximité`,BAT:$t`Secteur`})[creerPortes.genre(e.id,n)]||n,etatE=(n,v)=>TX().etats[creerPortes.genre(e.id,n)][v?1:0];
+  const porte=i=>P(e.id).sorties[i][3]==='PORTE',nomS=i=>(porte(i)?$t`Porte`:$t`Lampe`)+(P(e.id).sorties.length>1?' '+(i+1):''),etatS=(i,v)=>TX().etats[P(e.id).sorties[i][3]][v?1:0];
   // Un cas : {v} règle les entrées, {p} appuie sur des Boutons à la suite, après {avant}, {} laisse tourner le montage.
   function cas(){const p=P(e.id),n=p.entrees;
-   if(e.id==='code')return[{avant:'R',p:'ABC',t:'A, puis B, puis C : la porte s’ouvre, et reste ouverte.'},{avant:'RABC',p:'R',t:'Remise à zéro : la porte se referme et le code est à refaire.'},{avant:'R',p:'DABC',t:'D, puis le bon code : la porte reste fermée jusqu’à la remise à zéro.'},{avant:'R',p:'BAC',t:'Les bons boutons dans le désordre : la porte reste fermée.'}];
-   if(p.memoire)return[{avant:'B',p:'A',t:'Un appui sur A : la lampe s’allume, et reste allumée.'},{avant:'A',p:'B',t:'Un appui sur B : la lampe s’éteint, et reste éteinte.'}];
-   if(p.clignote)return[{t:'L’Onduleur se coupe, se rallume, et ainsi de suite : la lampe clignote.'}];
+   if(e.id==='code')return[{avant:'R',p:'ABC',t:$t`A, puis B, puis C : la porte s’ouvre, et reste ouverte.`},{avant:'RABC',p:'R',t:$t`Remise à zéro : la porte se referme et le code est à refaire.`},{avant:'R',p:'DABC',t:$t`D, puis le bon code : la porte reste fermée jusqu’à la remise à zéro.`},{avant:'R',p:'BAC',t:$t`Les bons boutons dans le désordre : la porte reste fermée.`}];
+   if(p.memoire)return[{avant:'B',p:'A',t:$t`Un appui sur A : la lampe s’allume, et reste allumée.`},{avant:'A',p:'B',t:$t`Un appui sur B : la lampe s’éteint, et reste éteinte.`}];
+   if(p.clignote)return[{t:$t`L’Onduleur se coupe, se rallume, et ainsi de suite : la lampe clignote.`}];
    return Array.from({length:1<<n.length},(_,k)=>({v:Object.fromEntries(n.map((x,i)=>[x,!!(k>>(n.length-1-i)&1)]))}))}
   const joues=()=>e.id==='secours'||e.id==='jour'?cas().reverse():cas(),nf=()=>MONTAGES[e.id][2].length,total=()=>1+nf()+joues().length;
   const dire=()=>{const z=q('.etat');z.setAttribute('aria-live',P(e.id).clignote?'off':'polite');z.textContent=sorties.map((v,i)=>`${nomS(i)} ${etatS(i,v)}`).join(', ')};
-  const defi=()=>{const d=DEFIS[e.id];q('.defi').hidden=!d;if(d)q('.defi ul').innerHTML=d.map(([t],i)=>`<li class="${faits[i]?'fait':''}">${ic(faits[i]?'check':'player-play')}<span>${t}</span></li>`).join('')+(d.every((_,i)=>faits[i])?'<li class="bravo">Bravo, tu sais t’en servir.</li>':'')};
+  const defi=()=>{const d=DEFIS[e.id];q('.defi').hidden=!d;if(d)q('.defi ul').innerHTML=d.map(([t],i)=>`<li class="${faits[i]?'fait':''}">${ic(faits[i]?'check':'player-play')}<span>${t}</span></li>`).join('')+(d.every((_,i)=>faits[i])?`<li class="bravo">${$t`Bravo, tu sais t’en servir.`}</li>`:'')};
   function maj(){const p=P(e.id),t=MONTAGES[e.id],b=base(e.id);
    for(const x of zone.querySelectorAll('.choix [data-k]'))x.setAttribute('aria-pressed',x.dataset.k===b);
    const c=q('.commandes');if(c.dataset.id!==e.id){c.dataset.id=e.id;c.innerHTML=p.entrees.map(n=>`<button class="btn" data-n="${n}"></button>`).join('')}
-   for(const x of c.children){const n=x.dataset.n,btn=creerPortes.genre(e.id,n)==='BTN';x.textContent=btn?n==='R'?'Remise à zéro':`Appuyer sur ${n}`:`${nomE(n)} : ${etatE(n,e.v[n])}`;x.setAttribute('aria-pressed',!!e.v[n])}
+   for(const x of c.children){const n=x.dataset.n,btn=creerPortes.genre(e.id,n)==='BTN';x.textContent=btn?n==='R'?$t`Remise à zéro`:$t`Appuyer sur ${n}`:nomE(n)+DEUX()+etatE(n,e.v[n]);x.setAttribute('aria-pressed',!!e.v[n])}
    q('.intitule').textContent=t[0];q('.effet').textContent=MONTAGES[b][1];q('.versions').hidden=!MONTAGES[b+'-isole'];for(const x of q('.versions').children)x.setAttribute('aria-pressed',b+x.dataset.v===e.id);
    q('.quand').textContent=t[3]||'';q('.fils').innerHTML=t[2].map(x=>`<li>${x}</li>`).join('');
-   const s=SOURCES[e.id];q('.essai').innerHTML=(ESSAYES.includes(e.id)?`<span class="tag ok">Essayé en jeu</span> ${e.id.startsWith('bloc-')?'La logique fonctionne.':'Il fonctionne.'}`:'<span class="tag">Pas encore essayé en jeu</span> Câblage vérifié par simulation.')+(s?` <a href="${s[0]}" target="_blank" rel="noopener">${s[1]}</a>.`:'');
+   const s=SOURCES[e.id];q('.essai').innerHTML=(ESSAYES.includes(e.id)?`<span class="tag ok">${$t`Essayé en jeu`}</span> ${e.id.startsWith('bloc-')?$t`La logique fonctionne.`:$t`Il fonctionne.`}`:`<span class="tag">${$t`Pas encore essayé en jeu`}</span> ${$t`Câblage vérifié par simulation.`}`)+(s?` <a href="${s[0]}" target="_blank" rel="noopener">${s[1]}</a>.`:'');
    dire();defi();const l=cas();
    q('.cas').innerHTML=l[0].v?`<thead><tr>${p.entrees.map(n=>`<th>${nomE(n)}</th>`).join('')}${p.sorties.map((_,i)=>`<th>${nomS(i)}</th>`).join('')}</tr></thead><tbody>${l.map(({v},k)=>{const o=creerPortes.calculer(e.id,v).sorties;return`<tr data-c="${k}" class="${p.entrees.every(n=>v[n]===!!e.v[n])?'ici':''}">${p.entrees.map(n=>`<td>${etatE(n,v[n])}</td>`).join('')}${o.map((x,i)=>`<td class="${x!==porte(i)?'oui':''}">${i===o.length-1?`<button data-c="${k}">${etatS(i,x)}</button>`:etatS(i,x)}</td>`).join('')}</tr>`}).join('')}</tbody>`:`<tbody>${l.map((c,k)=>`<tr data-c="${k}"><td class="long"><button data-c="${k}">${c.t}</button></td></tr>`).join('')}</tbody>`}
-  function legende(k){const n=nf();if(!k)return'Pose les pièces du montage.';if(k<=n)return MONTAGES[e.id][2][k-1];
-   const c=joues()[k-n-1];if(c.t)return c.t;const o=creerPortes.calculer(e.id,c.v).sorties;return P(e.id).entrees.map(x=>`${nomE(x)} ${etatE(x,c.v[x])}`).join(', ')+' : '+o.map((v,i)=>`${nomS(i).toLowerCase()} ${etatS(i,v)}`).join(', ')+'.'}
+  function legende(k){const n=nf();if(!k)return $t`Pose les pièces du montage.`;if(k<=n)return MONTAGES[e.id][2][k-1];
+   const c=joues()[k-n-1];if(c.t)return c.t;const o=creerPortes.calculer(e.id,c.v).sorties;return P(e.id).entrees.map(x=>`${nomE(x)} ${etatE(x,c.v[x])}`).join(", ")+DEUX()+o.map((v,i)=>`${nomS(i).toLowerCase()} ${etatS(i,v)}`).join(', ')+'.'}
   function jouer(c){clearTimeout(attente);if(c.v){e.v={...c.v};v3.regler(e.v)}if(!c.p)return;v3.preparer([...c.avant]);const suite=i=>{attente=setTimeout(()=>{v3.actionner(c.p[i]);if(i+1<c.p.length)suite(i+1)},i?1000:700)};suite(0)}
-  function barre(){const n=total();q('.frise').innerHTML=Array.from({length:n},(_,i)=>`<button data-i="${i}" class="${pas===i?'ici':pas!==null&&i<pas?'fait':''}" aria-label="Étape ${i+1} sur ${n}"></button>`).join('');
-   q('[data-a=lire]').textContent=joue?'Pause':pas===null?'Voir le montage pas à pas':pas===n-1?'Rejouer':'Continuer';leg.hidden=pas===null;if(pas!==null)leg.textContent=legende(pas);
+  function barre(){const n=total();q('.frise').innerHTML=Array.from({length:n},(_,i)=>`<button data-i="${i}" class="${pas===i?'ici':pas!==null&&i<pas?'fait':''}" aria-label="${$t`Étape ${i+1} sur ${n}`}"></button>`).join('');
+   q('[data-a=lire]').textContent=joue?$t`Pause`:pas===null?$t`Voir le montage pas à pas`:pas===n-1?$t`Rejouer`:$t`Continuer`;leg.hidden=pas===null;if(pas!==null)leg.textContent=legende(pas);
    [...q('.fils').children].forEach((l,i)=>l.className=pas===i+1?'ici':'')}
   function aller(k){if(!v3)return;enCours=true;clearTimeout(minuteur);clearTimeout(attente);pas=Math.max(0,Math.min(total()-1,k));const n=nf();let d=0;
    if(pas<=n)d=v3.poser(pas);else{const c=joues()[pas-n-1];v3.poser(null);jouer(c);d=c.p?1+c.p.length:P(e.id).clignote?5:0}

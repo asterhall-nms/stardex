@@ -42,7 +42,8 @@ app.Use(async (x, suite) =>
     catch (Exception e) when (!x.Response.HasStarted)
     {
         x.Response.StatusCode = 409; x.Response.ContentType = "application/json; charset=utf-8";
-        await x.Response.WriteAsync("{\"erreur\":" + Texte(e is Refus ? e.Message : "Demande incomprise. (" + e.Message + ")") + "}");
+        var r = e as Refus ?? new Refus("Demande incomprise. ({0})", e.Message);
+        await x.Response.WriteAsync("{\"erreur\":" + Texte(r.Message) + ",\"valeurs\":[" + string.Join(",", r.Valeurs.Select(Texte)) + "]}");
     }
 });
 static string Texte(string s) => "\"" + JsonEncodedText.Encode(s) + "\"";
@@ -51,12 +52,17 @@ static IResult Json(string s) => Results.Text(s, "application/json", Encoding.UT
 static async Task<string> Lu(HttpRequest r, string champ) { using var q = await JsonDocument.ParseAsync(r.Body); return q.RootElement.GetProperty(champ).GetString() ?? ""; }
 
 app.MapGet("/api/ici", () => Json($"{{\"actuelle\":\"{MiseAJour.Version}\"}}"));
-app.MapGet("/api/etat", () => Json($"{{\"version\":\"{MiseAJour.Version}\",\"theme\":{Texte(Reglages.Lire("theme"))},\"derniere\":{Texte(Reglages.Page(Reglages.Lire("derniere")))},\"outils\":{{\"save-editor\":{Oui(Liaison.Present("save-editor"))},\"mod-settings\":{Oui(Liaison.Present("mod-settings"))}}},\"mods\":["
+app.MapGet("/api/etat", () => Json($"{{\"version\":\"{MiseAJour.Version}\",\"theme\":{Texte(Reglages.Lire("theme"))},\"langue\":{Texte(Reglages.Lire("langue"))},\"derniere\":{Texte(Reglages.Page(Reglages.Lire("derniere")))},\"outils\":{{\"save-editor\":{Oui(Liaison.Present("save-editor"))},\"mod-settings\":{Oui(Liaison.Present("mod-settings"))}}},\"mods\":["
     + string.Join(",", Jeu.Mods(dossierJeu).Select(m => $"{{\"dossier\":{Texte(m.Dossier)},\"nom\":{Texte(m.Nom)},\"actif\":{Oui(m.Actif)}}}")) + "]}"));
 app.MapPost("/api/theme", async (HttpRequest r) =>
 {
     string t = await Lu(r, "theme"); if (t is not ("auto" or "clair" or "sombre")) throw new Refus("Thème inconnu.");
     lock (verrou) Reglages.Ecrire("theme", t); return Json("{}");
+});
+app.MapPost("/api/langue", async (HttpRequest r) =>
+{
+    string l = await Lu(r, "langue"); if (l != "auto" && !(l.Length == 2 && l.All(char.IsAsciiLetterLower))) throw new Refus("Langue inconnue.");
+    lock (verrou) Reglages.Ecrire("langue", l); return Json("{}");
 });
 app.MapPost("/api/derniere", async (HttpRequest r) => { string p = Reglages.Page(await Lu(r, "page")); lock (verrou) Reglages.Ecrire("derniere", p); return Json("{}"); });
 app.MapPost("/api/outil", async (HttpRequest r) => { string o = await Lu(r, "outil"); lock (verrou) return Json("{\"etat\":\"" + Liaison.Ouvrir(o) + "\"}"); });
@@ -98,7 +104,7 @@ _ = Task.Run(async () =>
 app.MapGet("/{**p}", (string? p) =>
 {
     p = string.IsNullOrEmpty(p) ? "index.html" : p; Stream? s = typeof(Jeu).Assembly.GetManifestResourceStream("ui/" + p);
-    return s == null ? Results.NotFound() : Results.Stream(s, Path.GetExtension(p) switch { ".html" => "text/html; charset=utf-8", ".js" => "text/javascript; charset=utf-8", ".css" => "text/css; charset=utf-8", ".webp" => "image/webp", ".svg" => "image/svg+xml", ".ico" => "image/x-icon", ".woff2" => "font/woff2", _ => "application/octet-stream" });
+    return s == null ? Results.NotFound() : Results.Stream(s, Path.GetExtension(p) switch { ".html" => "text/html; charset=utf-8", ".js" => "text/javascript; charset=utf-8", ".css" => "text/css; charset=utf-8", ".json" => "application/json; charset=utf-8", ".webp" => "image/webp", ".svg" => "image/svg+xml", ".ico" => "image/x-icon", ".woff2" => "font/woff2", _ => "application/octet-stream" });
 });
 
 app.Start();

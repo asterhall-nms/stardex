@@ -34,7 +34,7 @@ public static partial class MiseAJour
         {
             using var r = await c.GetAsync($"{Api}/repos/{Depot}/releases/latest");
             if (r.StatusCode == System.Net.HttpStatusCode.NotFound) return new(Version, "", false, "", "", 0); // rien de publié
-            if (!r.IsSuccessStatusCode) throw new Refus("GitHub ne répond pas correctement pour l'instant (" + (int)r.StatusCode + "). Réessaie plus tard.");
+            if (!r.IsSuccessStatusCode) throw new Refus("GitHub ne répond pas correctement pour l'instant ({0}). Réessaie plus tard.", ((int)r.StatusCode).ToString());
             using var j = JsonDocument.Parse(await r.Content.ReadAsStringAsync()); var o = j.RootElement;
             string tag = o.GetProperty("tag_name").GetString() ?? ""; var v = Lire(tag) ?? throw new Refus("La dernière version publiée a un numéro illisible.");
             foreach (var a in o.GetProperty("assets").EnumerateArray())
@@ -84,7 +84,7 @@ public static partial class MiseAJour
         catch (Exception e) when (e is IOException or UnauthorizedAccessException or InvalidDataException)
         {
             foreach (var (cible, avant) in Enumerable.Reverse(faits)) { File.Delete(cible); if (avant) File.Move(cible + ".ancien", cible); }
-            throw new Refus("Windows n'a pas laissé remplacer les fichiers. Rien n'a changé. Déplace Stardex dans un dossier à toi, puis réessaie. (" + e.Message + ")");
+            throw new Refus("Windows n'a pas laissé remplacer les fichiers. Rien n'a changé. Déplace Stardex dans un dossier à toi, puis réessaie. ({0})", e.Message);
         }
         finally { try { if (Directory.Exists(neuf)) Directory.Delete(neuf, true); } catch (IOException) { } }
     }

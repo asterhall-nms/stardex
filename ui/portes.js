@@ -131,10 +131,21 @@
 
     let id = null, etat = {}, res = null, memo = null, tic = 0, relache = 0, jour = 1, monde = null, pieces = {}, fils = [], boules = [], etiq = [], lecon = null;
     const H = .145; let derniere = null;
+    // Les noms n'ont pas la même longueur dans toutes les langues : s'ils se touchent, on les écrit plus petit, puis on retire les « commande » encore gênés.
+    let aRanger = true;
+    function ranger() {
+      const boites = e => { const r = []; for (const w = document.createTreeWalker(e.b, NodeFilter.SHOW_TEXT); w.nextNode();) if (w.currentNode.data.trim()) { const g = document.createRange(); g.selectNodeContents(w.currentNode); r.push(...g.getClientRects()); } return r; };
+      const touche = (a, b) => a.some(x => b.some(y => Math.min(x.right, y.right) - Math.max(x.left, y.left) > 1 && Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top) > 3));
+      const caches = etiq.map(e => e.b.hidden); calque.classList.remove('petit'); for (const e of etiq) { e.b.hidden = false; e.b.style.visibility = ''; }
+      let r = etiq.map(boites); const cmd = i => etiq[i].b.className === 'cmd';
+      if (r.some((a, i) => !cmd(i) && r.some((b, k) => k > i && !cmd(k) && touche(a, b)))) { calque.classList.add('petit'); r = etiq.map(boites); }
+      r.forEach((a, i) => { if (cmd(i) && r.some((b, k) => k !== i && !cmd(k) && touche(a, b))) etiq[i].b.style.visibility = 'hidden'; });
+      etiq.forEach((e, i) => { e.b.hidden = caches[i]; });
+    }
     function etiquette(cls, x, y, z, haut) { const b = document.createElement('div'); b.className = cls; calque.append(b); etiq.push({ b, p: new T.Vector3(x, y, z), haut, de: derniere }); return b; }
     function monter(nid, depart) {
       id = nid; lecon = null; clearTimeout(relache); memo = null; const p = PORTES[id]; if (monde) { scene.remove(monde); monde.traverse(m => { if (m.userData.jetable) { m.geometry.dispose(); m.material.dispose(); } }); }
-      monde = new T.Group(); scene.add(monde); pieces = {}; fils = []; boules = []; etiq = []; calque.textContent = '';
+      monde = new T.Group(); scene.add(monde); pieces = {}; fils = []; boules = []; etiq = []; calque.textContent = ''; aRanger = true;
       const pose = (n, g, x, y, z) => { g.position.set(x, y, z); monde.add(g); pieces[n] = g; g.userData.y = y; g.userData.rang = Object.keys(pieces).length - 1; derniere = g; };
       etat = {}; for (const n of p.entrees) etat[n] = !!(depart && depart[n]);
       // Étiquette d'une pièce qu'on actionne : son nom, sa lettre s'il y en a une, son état.
@@ -193,7 +204,7 @@
     // Rejoue des appuis d'un coup, sans animation, pour partir d'un état voulu.
     const preparer = l => { clearTimeout(relache); for (const n of l) { regler({ [n]: true }); regler({ [n]: false }); } };
     let sale = true, avant = 0, t = 0, vivant = true;
-    function cadrer() { const l = zone.clientWidth, h = zone.clientHeight; if (!l || !h) return; rendu.setSize(l, h); cam.aspect = l / h; sale = true; }
+    function cadrer() { const l = zone.clientWidth, h = zone.clientHeight; if (!l || !h) return; rendu.setSize(l, h); cam.aspect = l / h; sale = aRanger = true; }
     function placer() {
       const c = PORTES[id].cadre || [-.12, .05, 2.35, 1.62], demi = Math.tan(cam.fov * Math.PI / 360), d = Math.max(c[2] / (demi * cam.aspect), c[3] / demi) / vue.zoom + .3, but = new T.Vector3(c[0], .05, c[1]); scene.fog.near = d + 2; scene.fog.far = d + 10;
       cam.position.set(but.x + d * Math.sin(vue.tour) * Math.cos(vue.haut), but.y + d * Math.sin(vue.haut), but.z + d * Math.cos(vue.tour) * Math.cos(vue.haut)); cam.lookAt(but); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
@@ -205,6 +216,7 @@
       for (const f of fils) f.grains.forEach((g, i) => { g.visible = f.coule && f.pose === 1 && anime; if (!g.visible) return; const q = (i / f.grains.length * f.long + t * .55) % f.long, b = f.lisse.find(b => q <= b[0] + b[1]) || f.lisse[f.lisse.length - 1]; g.position.lerpVectors(b[2], b[3], (q - b[0]) / b[1]); });
       rendu.render(scene, cam); const l = zone.clientWidth, h = zone.clientHeight;
       for (const e of etiq) { e.b.hidden = !e.de.visible; const q = e.p.clone().project(cam); e.b.style.transform = `translate(${((q.x + 1) / 2 * l).toFixed(1)}px,${((1 - q.y) / 2 * h).toFixed(1)}px) translate(${e.b.className === 'cmd' ? '0' : '-50%'},${e.haut ? '-100%' : '0'})`; }
+      if (aRanger && l && etiq.length) { aRanger = false; ranger(); }
     }
     function boucle(m) { if (!vivant) return; requestAnimationFrame(boucle); const dt = Math.min(.25, (m - avant) / 1000); avant = m; const anime = !calme.matches && !options.fige; if (anime) t += dt; if (id && (anime || sale)) { sale = false; dessiner(dt); } }
 
@@ -218,9 +230,9 @@
       if (doigts.size === 2) { const [a, b] = [...doigts.values()], e = Math.hypot(a[0] - b[0], a[1] - b[1]); if (ecart) zoomer(e / ecart); ecart = e; }
       else if (parcouru > 5) { vue.tour = Math.max(-1.3, Math.min(1.3, vue.tour - dx * .006)); if (ev.pointerType === 'mouse') vue.haut = Math.max(.25, Math.min(1.45, vue.haut + dy * .005)); sale = true; }
     });
-    const lache = ev => { const etait = doigts.delete(ev.pointerId); ecart = 0; if (etait && ev.type === 'pointerup' && parcouru <= 5 && !doigts.size) { const n = vise(ev); if (n) actionner(n); } };
+    const lache = ev => { const etait = doigts.delete(ev.pointerId); ecart = 0; sale = aRanger = true; if (etait && ev.type === 'pointerup' && parcouru <= 5 && !doigts.size) { const n = vise(ev); if (n) actionner(n); } };
     el.addEventListener('pointerup', lache); el.addEventListener('pointercancel', lache);
-    const zoomer = k => { vue.zoom = Math.max(.7, Math.min(2.6, vue.zoom * k)); sale = true; };
+    const zoomer = k => { vue.zoom = Math.max(.7, Math.min(2.6, vue.zoom * k)); sale = aRanger = true; };
     el.addEventListener('wheel', ev => { if (!ev.ctrlKey && !options.molette) return; ev.preventDefault(); zoomer(Math.exp(-ev.deltaY * .002)); }, { passive: false });
 
     const obs = new ResizeObserver(cadrer); obs.observe(zone); cadrer();
