@@ -23,8 +23,8 @@ const bouton=(role,texte,court)=>{const o=outil(role);return etat.outils[role]?`
 const logo=n=>LOGOS[n].replace('<svg','<svg class="logo" aria-hidden="true"');
 
 function suite(){
- $('bsuite').innerHTML=ic('layout-grid')+`<span>${SUITE.nom}</span>`;
- $('suite').innerHTML=`<h2 id="tsuite">${SUITE.nom}</h2>${SUITE.outils.map(o=>`<div class="rang">${logo(o.logo)}<span><b>${o.nom}</b><span class="hint">${o.resume}</span></span>${o.role==='companion'?'<span class="tag ok">Ouvert</span>':bouton(o.role,'',true)}</div>`).join('')}${SUITE.outils.some(o=>o.depot&&!etat.outils[o.role])?'<p class="hint">Un outil déjà installé n’apparaît pas ? Ouvre-le une fois : il se signalera tout seul.</p>':''}`;
+ $('bsuite').innerHTML=logo(SUITE.logo+'-petit')+`<span>${SUITE.nom}</span>`;
+ $('suite').innerHTML=`<div class="tete">${logo(SUITE.logo)}<div><h2 id="tsuite">${SUITE.nom}</h2><p class="hint">Stardex et les autres outils de la suite.</p></div></div>${SUITE.outils.map(o=>`<div class="rang">${logo(o.logo)}<span><b>${o.nom}</b><span class="hint">${o.resume}</span></span>${o.role==='companion'?'<span class="tag ok">Ouvert</span>':bouton(o.role,'',true)}</div>`).join('')}${SUITE.outils.some(o=>o.depot&&!etat.outils[o.role])?'<p class="hint">Un outil déjà installé n’apparaît pas ? Ouvre-le une fois : il se signalera tout seul.</p>':''}`;
 }
 
 function menu(){
