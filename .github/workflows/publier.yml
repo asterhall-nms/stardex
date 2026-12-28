@@ -29,6 +29,7 @@ jobs:
       - shell: pwsh
         run: |
           foreach ($d in 'pub','suivante') { Push-Location $d; tar -a -c -f "../$d.zip" Stardex.exe LISEZMOI.md LICENSE; Pop-Location }
+      - run: node essais/textes.js
       - run: node essais/windows.mjs pub suivante.zip captures
       - if: always()
         uses: actions/upload-artifact@v4

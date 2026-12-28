@@ -1,7 +1,10 @@
 namespace Stardex;
 
-/// <summary>Une demande refusée, avec la phrase à montrer au joueur.</summary>
-sealed class Refus(string m) : Exception(m);
+/// <summary>Une demande refusée, avec la phrase à montrer au joueur. {0} marque la place d'une valeur : la page traduit la phrase, puis les y met.</summary>
+sealed class Refus(string modele, params string[] valeurs) : Exception(modele)
+{
+    public string[] Valeurs => valeurs;
+}
 
 /// <summary>Le dossier de Stardex : préférences, place de la fenêtre, demandes des autres outils. Rien n'est écrit dans la partie ni dans les mods.</summary>
 static class Reglages

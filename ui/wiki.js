@@ -42,7 +42,7 @@ const WIKI=[
  ['outil','mod-settings','Ouvrir Startuner']]},
 {id:'stardex',groupe:'Nos outils',titre:'Stardex',logo:'stardex',resume:'Ce que fait ce compagnon, et ce qu’il ne touche pas.',blocs:[
  ['t','Stardex explique et montre. Pour modifier ta partie ou tes mods, il ouvre l’outil dont c’est le métier.'],
- ['l',['<b>Il lit</b> la liste de tes mods installés, pour mettre leurs pages en premier.','<b>Il n’écrit</b> ni dans ta sauvegarde, ni dans tes mods, ni dans le jeu.','<b>Il garde</b> ton thème et ta dernière page dans <code>%LOCALAPPDATA%\\Stardex</code>.','<b>Il fonctionne sans internet.</b> Il interroge seulement GitHub pour savoir s’il existe une nouvelle version.']],
+ ['l',['<b>Il lit</b> la liste de tes mods installés, pour mettre leurs pages en premier.','<b>Il n’écrit</b> ni dans ta sauvegarde, ni dans tes mods, ni dans le jeu.','<b>Il garde</b> ton thème, ta langue et ta dernière page dans <code>%LOCALAPPDATA%\\Stardex</code>.','<b>Il fonctionne sans internet.</b> Il interroge seulement GitHub pour savoir s’il existe une nouvelle version.']],
  ['h','Aller plus vite'],
  ['l',['<kbd>Ctrl</kbd> <kbd>K</kbd> ouvre la recherche.','Dans une vue 3D : fais glisser pour tourner, <kbd>Ctrl</kbd> et la molette pour zoomer, clique sur un interrupteur pour l’actionner.']]]},
 {id:'courant',groupe:'Le jeu',titre:'Le courant, les câbles et les commandes',icone:'plug',resume:'Les trois règles qui expliquent tous les montages.',blocs:[

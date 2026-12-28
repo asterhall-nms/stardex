@@ -7,6 +7,7 @@ fs.mkdirSync(L);if(captures)fs.mkdirSync(captures,{recursive:true});
 for(const[d,n]of[['Blocs Logiques','Logic Blocks'],['Chantiers','Express Works']]){fs.mkdirSync(path.join(J,'GAMEDATA','MODS',d),{recursive:true});fs.writeFileSync(path.join(J,'GAMEDATA','MODS',d,'nmsMCM_infos.txt'),`@mod ${n}\n`)}
 fs.mkdirSync(path.join(J,'Binaries','SETTINGS'),{recursive:true});fs.writeFileSync(path.join(J,'Binaries','SETTINGS','GCMODSETTINGS.MXML'),'<Property name="DisableAllMods" value="false" />'+[['BLOCS LOGIQUES','true'],['CHANTIERS','false']].map(([n,v])=>`<Property name="Data" value="GcModSettingsInfo"><Property name="Name" value="${n}" /><Property name="Enabled" value="${v}" /></Property>`).join('\n'));
 // Un faux Starwright, qui note qu'on l'a lancé.
+fs.mkdirSync(D);fs.writeFileSync(path.join(D,'langue.txt'),'fr');
 const faux=path.join(T,'Faux été.exe');fs.writeFileSync(faux,`#!/bin/sh\necho oui > "${T}/lance"\n`,{mode:0o755});fs.writeFileSync(path.join(L,'save-editor.txt'),faux);
 const env={...process.env,STARDEX_ESSAI_DOSSIER:D,STARDEX_ESSAI_LIAISON:L,STARDEX_ESSAI_MAJ:'http://127.0.0.1:9'};
 (async()=>{
@@ -19,10 +20,10 @@ const env={...process.env,STARDEX_ESSAI_DOSSIER:D,STARDEX_ESSAI_LIAISON:L,STARDE
   ok('clé retirée de l’adresse',!/[0-9A-F]{20}/.test(p.url()));ok('emplacement noté',fs.existsSync(path.join(L,'companion.txt')));
   const m=await p.$$eval('.cartes .fiche',l=>l.slice(0,3).map(x=>x.innerText.replace(/\n+/g,'|')));ok('mods installés signalés',/Installé$/.test(m[0])&&/Installé, désactivé$/.test(m[1])&&!/Installé/.test(m[2]),m);await cap('accueil');
   // Toutes les pages, sans débordement, aux largeurs utiles
-  const pages=await p.evaluate(()=>['accueil','portes','reglages',...WIKI.map(w=>'wiki/'+w.id)]);
+  const pages=await p.evaluate(()=>['accueil','portes','reglages','mises-a-jour',...WIKI.map(w=>'wiki/'+w.id)]);
   for(const w of[1440,1000,700,390]){await p.setViewportSize({width:w,height:900});const d=[];for(const h of pages){await va(h);if(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth||$('page').scrollWidth>$('page').clientWidth))d.push(h)}ok('rien ne déborde à '+w,!d.length,d)}
   await p.setViewportSize({width:1440,height:960});
-  const casses=await p.evaluate(()=>{const ids=new Set(['accueil','portes','reglages',...WIKI.map(w=>'wiki/'+w.id)]),l=[];for(const w of WIKI)for(const b of w.blocs){if(!BLOCS_WIKI[b[0]])l.push(b[0]);if(b[0]==='lien'&&!ids.has(b[1]))l.push(b[1])}return l.concat(INDEX.filter(e=>!nomPage(e.l)).map(e=>e.l))});ok('aucun lien cassé',!casses.length,casses);
+  const casses=await p.evaluate(()=>{const ids=new Set(['accueil','portes','reglages','mises-a-jour',...WIKI.map(w=>'wiki/'+w.id)]),l=[];for(const w of WIKI)for(const b of w.blocs){if(!BLOCS_WIKI[b[0]])l.push(b[0]);if(b[0]==='lien'&&!ids.has(b[1]))l.push(b[1])}return l.concat(INDEX.filter(e=>!nomPage(e.l)).map(e=>e.l))});ok('aucun lien cassé',!casses.length,casses);
   // Chaque montage s'affiche en 3D, et son tableau dit la même chose que la vue
   await va('portes/et');await pret();const mt=await p.evaluate(()=>Object.keys(MONTAGES)),faux3=[];
   for(const k of mt){await va('portes/'+k);const e=await p.evaluate(()=>({id:Lecteur.vue3d.etat().id,n:document.querySelectorAll('.cas tr[data-c]').length,t:document.querySelector('.etat').textContent}));if(e.id!==k||!e.n||!e.t)faux3.push([k,e])}ok(mt.length+' montages en 3D',!faux3.length,faux3);
@@ -43,6 +44,7 @@ const env={...process.env,STARDEX_ESSAI_DOSSIER:D,STARDEX_ESSAI_LIAISON:L,STARDE
   // Thème, gardé d'une ouverture à l'autre
   await va('reglages');await p.click('[data-theme-choix=sombre]');await pause(200);await cap('reglages');await p.reload();await p.waitForSelector('#nav a');ok('thème gardé',await p.evaluate(()=>document.documentElement.dataset.theme)==='sombre');await va('portes/ou-exclusif');await pret();await pause(500);await cap('portes-sombre');
   await p.setViewportSize({width:390,height:844});await va('portes/bloc-et');await pause(500);await cap('telephone');
+  await p.setViewportSize({width:1440,height:960});await va('mises-a-jour');await p.waitForSelector('[data-a=revoir]');ok('mises à jour : panne expliquée',/Impossible de joindre GitHub/.test(await p.innerText('#page')));await p.evaluate(()=>{maj={derniere:'9.9.9',nouvelle:true,notes:'### English\n- New\n### Français\n- **Neuf**'};dessiner()});const mj=await p.innerText('#page');ok('mises à jour : nouveautés dans la langue',/• Neuf/.test(mj)&&!/New/.test(mj),mj);ok('bouton doré avec la version',await p.innerText('#bmaj')==='Version 9.9.9'&&await p.$('#bmaj.neuf'));await cap('maj');
   const b=new URL(url);ok('sans clé : refusé',(await fetch(b.origin+'/api/etat')).status===403);
   ok('aucune erreur dans la page',!erreurs.length,erreurs);
  }catch(e){ko++;console.log('KO',e.message,erreurs)}finally{await nav.close();s.kill()}
