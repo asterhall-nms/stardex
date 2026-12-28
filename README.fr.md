@@ -10,14 +10,23 @@ Comprends en essayant : actionne les interrupteurs, regarde passer le courant, e
 
 ![Un montage électrique en 3D](docs/portes.webp)
 
+**[Télécharger la dernière version](https://github.com/clement669/stardex/releases/latest)** (Windows, gratuit, sans installation)
+
 ## Ce qu'il fait
 
 - **Il montre les circuits en 3D.** Toutes les portes logiques et huit montages astucieux (capteur de jour, porte à code, sas, bouton à mémoire…), avec les vraies pièces du jeu. Actionne-les toi-même, ou regarde le montage se faire étape par étape.
 - **Il explique nos mods et nos outils** avec des pages à manipuler : Blocs Logiques, Chantiers Express, No Man's Bill, Starwright et Startuner.
 - **Il retrouve tout depuis une seule recherche.** Ctrl K, n'importe où.
-- **Il marche seul, et mieux avec les autres.** Il ouvre [Starwright](https://github.com/clement669/nms-save-editor) et [Startuner](https://github.com/clement669/nms-mod-config-menu) pour toi, et met en premier les mods que tu as installés.
+- **Il marche seul, et mieux avec les autres.** Il ouvre [Starwright](https://github.com/clement669/nms-save-editor) et [Startuner](https://github.com/clement669/nms-mod-config-menu), les réunit dans son panneau *Asterhall* (le nom de la suite), et met en premier les mods que tu as installés.
 
 Stardex n'écrit jamais dans ta partie, dans tes mods ni dans le jeu.
+
+## Pour commencer
+
+1. Télécharge `Stardex.zip` et décompresse-le où tu veux.
+2. Ouvre `Stardex.exe`. Si Windows affiche un avertissement, choisis « Informations complémentaires », puis « Exécuter quand même » : le programme n'est pas signé.
+
+Stardex te prévient quand une nouvelle version sort, et l'installe en un clic.
 
 ## Bon à savoir
 
