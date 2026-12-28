@@ -16,7 +16,7 @@ static class Fenetre
     const int MinL = 860, MinH = 560;
     const uint Fermeture = 0x0010, Reveil = 0x8001, Clavier = 0x8002, Avancer = 0x8003;
     static string Dossier => Reglages.Dossier;
-    static readonly Color Fond = Color.FromArgb(0x12, 0x3b, 0x40);
+    static readonly Color Fond = Color.FromArgb(0x3d, 0x21, 0x49);
 
     static IntPtr h; static CoreWebView2Controller? vue; static bool montree; static int essaisClavier; static bool? agrandie; static string adresse = "";
     static readonly Procedure procedure = Message; // gardé ici : Windows l'appelle tant que la fenêtre existe

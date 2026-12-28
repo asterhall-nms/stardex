@@ -1,8 +1,8 @@
-// Le wiki. Une page = {id, groupe, titre, icone ou image, resume, mod (nom du mod, pour savoir s'il est installé), blocs}.
+// Le wiki. Une page = {id, groupe, titre, icone ou image, resume, mod (nom du mod, pour savoir s'il est installé), bientot (mod pas encore en ligne), blocs}.
 // Un bloc = [genre, contenu] : t texte, h titre, l liste, e étapes numérotées, a avertissement, montage, visite, chantiers, facture, pieces, outil.
 const GROUPES=['Nos mods','Nos outils','Le jeu'];
 const WIKI=[
-{id:'blocs-logiques',groupe:'Nos mods',titre:'Blocs Logiques',icone:'puzzle',image:'bloc-et',mod:'Logic Blocks',resume:'Des portes logiques et des capteurs qui tiennent dans un seul bloc.',blocs:[
+{id:'blocs-logiques',groupe:'Nos mods',titre:'Blocs Logiques',icone:'puzzle',image:'bloc-et',mod:'Logic Blocks',bientot:true,resume:'Des portes logiques et des capteurs qui tiennent dans un seul bloc.',blocs:[
  ['t','Le mod ajoute ses blocs au menu de construction, avec les pièces électriques. Un bloc a deux prises de côté, où passe le courant, et des prises de commande devant et derrière, qui décident s’il passe.'],
  ['montage',BLOCS],
  ['h','Tous les blocs'],
@@ -12,7 +12,7 @@ const WIKI=[
  ['a','Garde le mod tant que tes bases utilisent ses blocs : sans lui, ils peuvent disparaître.'],
  ['h','Bon à savoir'],
  ['l',['Un bloc sans prises en jeu ? Le mod n’est pas lu en premier. Le jeu semble limiter le nombre de pièces qui peuvent s’accrocher, et un gros mod de construction comme Eucli-ea peut prendre toute la place.','Seuls la logique du Bloc ET et celle du Bloc NON-OU ont été confirmées en jeu. Les autres blocs, les symboles et les couleurs restent à essayer.']]]},
-{id:'chantiers-express',groupe:'Nos mods',titre:'Chantiers Express',icone:'building-community',mod:'Express Works',resume:'Les bâtiments de tes colonies se construisent et s’améliorent plus vite.',blocs:[
+{id:'chantiers-express',groupe:'Nos mods',titre:'Chantiers Express',icone:'building-community',mod:'Express Works',bientot:true,resume:'Les bâtiments de tes colonies se construisent et s’améliorent plus vite.',blocs:[
  ['t','Le mod raccourcit seulement les durées. Les coûts, la production et la dette restent ceux du jeu.'],
  ['h','Choisis ta vitesse'],['chantiers'],
  ['t','Pour une construction, la durée semble compter pour chaque étape du chantier. Chaque bâtiment se règle aussi séparément dans Startuner.'],

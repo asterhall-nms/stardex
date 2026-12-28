@@ -49,7 +49,7 @@ const PAGES={
   Lecteur.creer(z.querySelector('.lecteur'),GROUPES_M[g][1],{id,surChoix:k=>{history.replaceState(null,'','#portes/'+k);retenir('portes/'+k);document.title=MONTAGES[k][0]+' · Stardex'}});return MONTAGES[id][0]},
  wiki(z,id){
   const w=wiki(id);if(!w)return PAGES.accueil(z);const m=installe(w);
-  z.innerHTML=`<div class="titre">${vignette(w)}<h1>${w.titre}</h1>${m?`<span class="tag ok">${m.actif?'Installé':'Installé, désactivé'}</span>`:''}</div><p class="sous">${w.resume}</p><div class="article"></div>`;
+  z.innerHTML=`<div class="titre">${vignette(w)}<h1>${w.titre}</h1>${m?`<span class="tag ok">${m.actif?'Installé':'Installé, désactivé'}</span>`:''}</div><p class="sous">${w.resume}</p><div class="article">${w.bientot&&!m?`<div class="avis">${ic('info-circle')}<p>Ce mod n’est pas encore proposé au téléchargement. Tu peux déjà découvrir comment il fonctionne.</p></div>`:''}</div>`;
   const a=z.querySelector('.article');for(const[g,x,y,t]of w.blocs)BLOCS_WIKI[g](a,x,y,t);return w.titre},
  reglages(z){
   const v=maj?maj.nouvelle?`<p><b>La version ${esc(maj.derniere)} est disponible.</b> Stardex redémarre tout seul après l’installation.</p>${maj.notes?`<div class="notes">${maj.notes.split(/\r?\n/).filter(l=>l.trim()).map(l=>`<p>${esc(l.replace(/^#+\s*|\*\*/g,'').replace(/^[-*]\s+/,'• '))}</p>`).join('')}</div>`:''}<button class="btn go" data-a="maj">Installer et redémarrer</button>`:'<p>Stardex est à jour.</p>':`<p>${esc(majErreur||'Je cherche une nouvelle version…')}</p>${majErreur?'<button class="btn" data-a="revoir">Chercher de nouveau</button>':''}`;

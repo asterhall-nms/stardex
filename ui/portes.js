@@ -98,9 +98,9 @@
     const T = THREE, txt = Object.assign({}, TEXTES, options.textes), etatDe = (g, v) => txt.etats[g][v ? 1 : 0], calme = matchMedia('(prefers-reduced-motion: reduce)'), ton = k => new T.Color(k).convertSRGBToLinear();
     const rendu = new T.WebGLRenderer({ antialias: true }); rendu.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); rendu.outputEncoding = T.sRGBEncoding; rendu.shadowMap.enabled = true; rendu.shadowMap.type = T.PCFSoftShadowMap;
     zone.append(rendu.domElement); const calque = document.createElement('div'); calque.className = 'calque'; zone.append(calque);
-    const scene = new T.Scene(); scene.background = ton(0x1b2e37); scene.fog = new T.Fog(scene.background, 9, 17);
+    const scene = new T.Scene(); scene.background = ton(0x2a1c32); scene.fog = new T.Fog(scene.background, 9, 17);
     const ciel = new T.HemisphereLight(0xe4f2ff, 0x4a5a66, .85); scene.add(ciel); const soleil = new T.DirectionalLight(0xfff0da, 1.05); soleil.position.set(-2.5, 5, 3); soleil.castShadow = true; soleil.shadow.mapSize.set(2048, 2048); Object.assign(soleil.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); soleil.shadow.normalBias = .01; scene.add(soleil);
-    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#22363f'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#2a414b'; x.fillRect(3, 3, 250, 250); x.strokeStyle = '#34505b'; x.lineWidth = 2; x.strokeRect(14, 14, 228, 228);
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.fillStyle = '#30233a'; x.fillRect(0, 0, 256, 256); x.fillStyle = '#3a2b45'; x.fillRect(3, 3, 250, 250); x.strokeStyle = '#493855'; x.lineWidth = 2; x.strokeRect(14, 14, 228, 228);
     const carreaux = new T.CanvasTexture(c); carreaux.wrapS = carreaux.wrapT = T.RepeatWrapping; carreaux.repeat.set(24, 24); carreaux.encoding = T.sRGBEncoding; carreaux.anisotropy = 8;
     const sol = new T.Mesh(new T.PlaneGeometry(24, 24), new T.MeshLambertMaterial({ map: carreaux })); sol.rotation.x = -Math.PI / 2; sol.receiveShadow = true; scene.add(sol);
     const cam = new T.PerspectiveCamera(27, 1, .1, 60), VUE = { tour: 0, haut: .86, zoom: 1 }; let vue = { ...VUE };

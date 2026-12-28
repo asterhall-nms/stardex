@@ -1,18 +1,20 @@
-name: Essais
-# Essaie chaque changement sous Windows et garde une copie à essayer. Ne publie rien.
+name: Publier
+# Essaie chaque changement sous Windows. Sur main, publie une version quand son numéro change dans Stardex.csproj.
 on:
   push:
     branches: [main]
   pull_request:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: essais-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   windows:
     runs-on: windows-latest
     timeout-minutes: 25
+    env:
+      GH_TOKEN: ${{ github.token }}
     defaults:
       run:
         shell: bash
@@ -39,3 +41,10 @@ jobs:
             pub/LISEZMOI.md
             pub/LICENSE
           retention-days: 30
+      - if: github.ref == 'refs/heads/main'
+        run: |
+          v=$(sed -n 's/.*<Version>\(.*\)<\/Version>.*/\1/p' Stardex.csproj)
+          if gh release view "v$v" >/dev/null 2>&1; then echo "Version $v déjà publiée"; exit 0; fi
+          mv pub.zip Stardex.zip
+          awk -v h="## $v" '{sub(/\r$/,"")} $0==h{f=1;next} /^## /{f=0} f' NOUVEAUTES.md > notes.txt
+          gh release create "v$v" Stardex.zip --title "Version $v" --notes-file notes.txt
