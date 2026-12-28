@@ -9,7 +9,7 @@ function creerChantiers(zone){
  zone.onclick=e=>{const p=e.target.closest('[data-p]');if(p){k=+p.dataset.p;dessiner();zone.querySelector(`[data-p="${k}"]`).focus()}};dessiner()}
 
 function creerFacture(zone){
- const R=[[$t`Facture offerte`,.1],[$t`Heures creuses`,.5],[$t`Plein tarif`,1],[$t`Heures de pointe`,2]],O=[[$t`Extracteur de minerai`,50,2],[$t`Extracteur de gaz`,50,1],[$t`Biodôme`,50,1],[$t`Grande jardinière`,20,2],[$t`Téléporteur`,20,1],[$t`Conteneur de stockage`,5,4]];let k=1;const n=O.map(o=>o[2]);
+ const R=[[$t`Facture offerte`,.1],[$t`Heures creuses`,.5],[$t`Plein tarif`,1],[$t`Heures de pointe`,2]],O=[[$t`Extracteur de minéraux`,50,2],[$t`Extracteur de gaz`,50,1],[$t`Biodôme`,50,1],[$t`Grand plateau hydroponique`,20,2],[$t`Module de téléportation pour base`,20,1],[$t`Conteneur de rangement`,5,4]];let k=1;const n=O.map(o=>o[2]);
  const kp=v=>v.toLocaleString(langue,{maximumFractionDigits:1})+' kP';
  function dessiner(){const x=R[k][1],jeu=O.reduce((a,o,i)=>a+o[1]*n[i],0),max=Math.max(1,...O.map((o,i)=>o[1]*n[i]*2));
   zone.innerHTML=`${seg(R,k,$t`Préréglage`)}<div class="total"><b>${kp(jeu*x)}</b><span>${$t`au lieu de ${kp(jeu)} dans le jeu`}</span></div><div class="facture">${O.map(([t,v],i)=>`<div><span>${t}</span><span class="stp"><button data-i="${i}" data-d="-1" aria-label="${$t`${t} : un de moins`}"${n[i]?'':' disabled'}>−</button><b>${n[i]}</b><button data-i="${i}" data-d="1" aria-label="${$t`${t} : un de plus`}"${n[i]<99?'':' disabled'}>+</button></span><i style="--l:${(v*n[i]*x/max*100).toFixed(1)}%"></i><b>${kp(v*n[i]*x)}</b></div>`).join('')}</div>`}
