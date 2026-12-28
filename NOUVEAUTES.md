@@ -1,0 +1,9 @@
+# Nouveautés
+
+## 0.1.0
+
+- Les portes logiques et les montages astucieux en 3D : actionne les interrupteurs, ou regarde le montage se poser pièce par pièce.
+- Un wiki interactif pour Blocs Logiques, Chantiers Express, No Man's Bill, Starwright et Startuner.
+- Une recherche sur tout le contenu, avec Ctrl K.
+- Le panneau « La suite » ouvre Starwright et Startuner, ou les télécharge.
+- Thèmes clair et sombre.

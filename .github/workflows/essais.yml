@@ -1,0 +1,41 @@
+name: Essais
+# Essaie chaque changement sous Windows et garde une copie à essayer. Ne publie rien.
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: essais-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 10.0.x }
+      - run: |
+          dotnet publish -c Release -r win-x64 -o pub
+          dotnet publish -c Release -r win-x64 -p:Version=9.9.9 -o suivante
+          for d in pub suivante; do cp LISEZMOI.md LICENSE $d/; ls -l $d; done
+      - shell: pwsh
+        run: |
+          foreach ($d in 'pub','suivante') { Push-Location $d; tar -a -c -f "../$d.zip" Stardex.exe LISEZMOI.md LICENSE; Pop-Location }
+      - run: node essais/windows.mjs pub suivante.zip captures
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: captures, path: captures, retention-days: 7 }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Stardex
+          path: |
+            pub/Stardex.exe
+            pub/LISEZMOI.md
+            pub/LICENSE
+          retention-days: 30
