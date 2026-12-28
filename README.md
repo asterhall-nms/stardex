@@ -29,6 +29,18 @@ Stardex never writes to your save, your mods or the game.
 
 Stardex tells you when a new version is out, and installs it in one click.
 
+## Check your download
+
+Versions published after 1.2.0 carry a **GitHub attestation**. It is a proof of origin: it shows that GitHub built the file from the code on this page, and that nobody has changed it since. It doesn't say the program is free of flaws or danger: to judge that, the code is here for anyone to read.
+
+This is optional. To check, install [GitHub CLI](https://cli.github.com), a free tool from GitHub, and sign in with `gh auth login`. Then open a terminal in your download folder and type:
+
+```
+gh attestation verify Stardex.zip --repo clement669/stardex
+```
+
+If the file is the original one, the command shows `Verification succeeded!`. The same command works with `Stardex.exe`, the program inside the archive. All attestations are also [listed on GitHub](https://github.com/clement669/stardex/attestations).
+
 ## Good to know
 
 Circuits are checked by simulation. The ones we have tried in the game say so on their page.
