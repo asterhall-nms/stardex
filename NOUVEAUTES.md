@@ -1,5 +1,27 @@
 # Nouveautés
 
+## 1.2.0
+
+### English
+
+- If you use Asterhall, your avatar now appears at the top of the window and on the home page, which greets you by your nickname. Click the avatar at the top to open your profile. Without Asterhall, nothing changes.
+
+### Français
+
+- Si tu utilises Asterhall, ton avatar apparaît maintenant en haut de la fenêtre et sur l'accueil, qui te salue par ton pseudo. Clique sur l'avatar du haut pour ouvrir ton profil. Sans Asterhall, rien ne change.
+
+### Español
+
+- Si usas Asterhall, tu avatar aparece ahora arriba en la ventana y en el inicio, que te saluda por tu apodo. Haz clic en el avatar de arriba para abrir tu perfil. Sin Asterhall, no cambia nada.
+
+### Português
+
+- Se você usa o Asterhall, seu avatar agora aparece no topo da janela e no início, que cumprimenta você pelo apelido. Clique no avatar do topo para abrir seu perfil. Sem o Asterhall, nada muda.
+
+### Deutsch
+
+- Wenn du Asterhall nutzt, erscheint dein Avatar jetzt oben im Fenster und auf der Startseite, die dich mit deinem Spitznamen begrüßt. Klicke oben auf den Avatar, um dein Profil zu öffnen. Ohne Asterhall ändert sich nichts.
+
 ## 1.1.0
 
 ### English

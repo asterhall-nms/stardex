@@ -9,7 +9,7 @@ const NOMS_GROUPES={'Nos mods':()=>$t`Nos mods`,'Nos outils':()=>$t`Nos outils`,
 // L'adresse de départ porte la clé secrète, puis parfois une page : #<clé>,<page>. La clé quitte aussitôt la barre d'adresse.
 let cle=sessionStorage.getItem('cle')||'',depart=null;
 {const m=location.hash.match(/^#([0-9A-Za-z]{20,})(?:,([a-z0-9/-]+))?$/);if(m){cle=m[1];sessionStorage.setItem('cle',cle);depart=m[2]||'accueil';history.replaceState(null,'','#'+depart)}}
-let etat={version:'',theme:'auto',derniere:'',outils:{},mods:[]},maj=null,majErreur='';
+let etat={version:'',theme:'auto',derniere:'',outils:{},mods:[],profil:null},maj=null,majErreur='';
 async function api(p,corps){const r=await fetch('/api/'+p,{method:corps?'POST':'GET',headers:{'X-Cle':cle},body:corps&&JSON.stringify(corps)}),j=await r.json();if(!r.ok)throw Error(j.erreur?$t(j.erreur,...j.valeurs||[]):$t`Stardex n’a pas répondu.`);return j}
 const lireEtat=async()=>{const n=await api('etat');n.theme||='auto';n.langue||='auto';return n};
 let effacer=0;function dire(t){$('bulle').textContent=t;clearTimeout(effacer);effacer=setTimeout(()=>$('bulle').textContent='',7000)}
@@ -23,6 +23,14 @@ const parMods=l=>[...l].sort((a,b)=>!!installe(b)-!!installe(a));
 const bouton=(role,texte,court)=>{const o=outil(role);return etat.outils[role]?`<button class="btn go" data-outil="${role}">${texte||(court?$t`Ouvrir`:$t`Ouvrir ${o.nom}`)}</button>`:`<a class="btn" href="https://github.com/${o.depot}/releases/latest" target="_blank" rel="noopener">${ic('external-link')}${court?$t`Télécharger`:$t`Télécharger ${o.nom}`}</a>`};
 const logo=n=>LOGOS[n].replace('<svg','<svg class="logo" aria-hidden="true"');
 
+// Le profil d'Asterhall : pseudo et avatar. Sans Asterhall, etat.profil est vide et rien ne s'affiche.
+let avatar='',avatarVu=0;
+async function lireAvatar(){const v=etat.profil?.version||0;if(v===avatarVu)return;let i='';
+ if(v)try{const r=await fetch('/api/avatar',{headers:{'X-Cle':cle}});if(r.status===200){const b=await r.blob();i=await new Promise((ok,non)=>{const f=new FileReader;f.onload=()=>ok(f.result);f.onerror=non;f.readAsDataURL(b)})}}catch{return}
+ avatar=i;avatarVu=v}
+const rond=()=>avatar?`<img class="rond" src="${avatar}" alt="">`:'';
+function boutonProfil(){const b=$('moi'),p=etat.profil?.pseudo;b.hidden=!avatar;b.innerHTML=rond();b.title=(p?p+', ':'')+$t`ton profil Asterhall`;b.setAttribute('aria-label',b.title)}
+
 function suite(){
  $('bsuite').innerHTML=logo(SUITE.logo+'-petit')+`<span>${SUITE.nom}</span>`;
  $('suite').innerHTML=`<div class="tete">${logo(SUITE.logo)}<div><h2 id="tsuite">${SUITE.nom}</h2><p class="hint">${$t`Stardex et les autres outils de la suite.`}</p></div></div>${SUITE.outils.map(o=>`<div class="rang">${logo(o.logo)}<span><b>${o.nom}</b><span class="hint">${o.resume}</span></span>${o.role==='companion'?`<span class="tag ok">${$t`Ouvert`}</span>`:bouton(o.role,'',true)}</div>`).join('')}${SUITE.outils.some(o=>o.depot&&!etat.outils[o.role])?`<p class="hint">${$t`Un outil déjà installé n’apparaît pas ? Ouvre-le une fois : il se signalera tout seul.`}</p>`:''}`;
@@ -32,7 +40,7 @@ function menu(){
  const r=route(),lien=(h,vig,t)=>`<a href="#${h}"${r.page===h||h==='portes'&&r.nom==='portes'?' aria-current="page"':''}>${vig}${t}</a>`;
  $('nav').innerHTML=lien('accueil',ic('home'),$t`Accueil`)+`<h2>${$t`Outils`}</h2>`+lien('portes',ic('circuit-switch-open'),$t`Portes logiques`)
   +GROUPES.map(g=>`<h2>${NOMS_GROUPES[g]()}</h2>`+WIKI.filter(w=>w.groupe===g).map(w=>lien('wiki/'+w.id,w.logo?logo(w.logo):ic(w.icone),w.titre)).join('')).join('');
- suite();$('regl').toggleAttribute('aria-current',r.nom==='reglages');boutonMaj(r);
+ suite();$('regl').toggleAttribute('aria-current',r.nom==='reglages');boutonMaj(r);boutonProfil();
 }
 
 // Les notes d'une version sont écrites par langue, sous « ### Français », « ### English »… On garde la sienne, sinon l'anglais.
@@ -46,7 +54,8 @@ const nomPage=p=>{const[a,b]=p.split('/');return a==='wiki'?wiki(b)?.titre:a==='
 const PAGES={
  accueil(z){
   const der=etat.derniere&&nomPage(etat.derniere),mods=WIKI.filter(w=>w.groupe==='Nos mods');
-  z.innerHTML=`<h1>${$t`Que veux-tu construire ?`}</h1><p class="sous">${$t`Des explications à manipuler, pour le jeu, nos mods et nos outils.`}</p>
+  const p=etat.profil?.pseudo;
+  z.innerHTML=`<div class="salut">${rond()}<div><h1>${p?$t`Que veux-tu construire, ${esc(p)} ?`:$t`Que veux-tu construire ?`}</h1><p class="sous">${$t`Des explications à manipuler, pour le jeu, nos mods et nos outils.`}</p></div></div>
   <div class="affiche"><img src="images/bloc-et-vue.webp" alt="${$t`Un montage électrique du jeu en 3D`}"><div><h2>${$t`Les portes logiques`}</h2><p>${$t`${PORTES_SIMPLES.length+ASTUCES.length+BLOCS.length} montages à actionner toi-même, posés pièce par pièce.`}</p><a class="btn go" href="#portes">${$t`Ouvrir les montages`}</a>${der?`<a class="btn" href="#${etat.derniere}">${$t`Reprendre : ${der}`}</a>`:''}</div></div>
   <section class="bloc"><h2>${$t`Nos mods`}</h2><div class="cartes">${parMods(mods).map(ficheWiki).join('')}</div></section>
   <section class="bloc"><h2>${$t`Nos outils et le jeu`}</h2><div class="cartes">${WIKI.filter(w=>w.groupe!=='Nos mods').map(ficheWiki).join('')}</div></section>`},
@@ -107,6 +116,7 @@ document.addEventListener('click',async e=>{
   if(d.outil){if(b.closest('#suite'))$('suite').hidePopover();const n=outil(d.outil).nom,r=await api('outil',{outil:d.outil});if(r.etat==='absent'){etat.outils[d.outil]=false;menu();dire($t`${n} n’est plus à sa place. Ouvre-le une fois toi-même : il se signalera de nouveau.`)}else dire(r.etat==='devant'?$t`${n} est déjà ouvert : le voilà.`:$t`${n} s’ouvre.`)}
   else if(d.g)ouvrir('portes/'+GROUPES_M[d.g][1][0]);
   else if(d.themeChoix){etat.theme=d.themeChoix;theme();dessiner();document.querySelector(`[data-theme-choix="${etat.theme}"]`)?.focus();await api('theme',{theme:etat.theme})}
+  else if(d.a==='profil'){if((await api('profil',{})).etat==='absent')relire()}
   else if(d.a==='revoir')chercherMaj();
   else if(d.a==='maj'){b.disabled=true;b.textContent=$t`Installation…`;const v=maj.derniere;try{await api('version',{})}catch(x){b.disabled=false;b.textContent=$t`Installer et redémarrer`;throw x}
    for(let i=0;i<60;i++){await new Promise(r=>setTimeout(r,1000));try{if((await api('ici')).actuelle===v)return location.reload()}catch{}}dire($t`La nouvelle version est installée, mais ne répond pas. Ferme cette fenêtre, puis relance Stardex.`)}
@@ -132,10 +142,11 @@ if(hote){
 // Cette connexion reste ouverte tant que la fenêtre l'est. Elle apporte aussi les pages que Starwright ou Startuner demandent.
 async function presence(){for(;;){try{const r=await fetch('/api/presence',{headers:{'X-Cle':cle}}),l=r.body.pipeThrough(new TextDecoderStream()).getReader();let reste='';for(let m;!(m=await l.read()).done;){const li=(reste+m.value).split('\n');reste=li.pop();for(const p of li)if(p)ouvrir(p)}}catch{}await new Promise(r=>setTimeout(r,1500))}}
 // Un outil ouvert pour la première fois pendant ce temps doit apparaître au retour dans Stardex.
-addEventListener('focus',async()=>{try{const n=await lireEtat(),a=JSON.stringify([etat.outils,etat.mods]);n.derniere=etat.derniere;etat=n;if(a!==JSON.stringify([n.outils,n.mods])){menu();if(['accueil','reglages'].includes(route().nom)&&!$('q').value)dessiner()}}catch{}});
+async function relire(){try{const n=await lireEtat(),a=JSON.stringify([etat.outils,etat.mods,etat.profil]);n.derniere=etat.derniere;etat=n;await lireAvatar();if(a!==JSON.stringify([n.outils,n.mods,n.profil])){menu();if(['accueil','reglages'].includes(route().nom)&&!$('q').value)dessiner()}}catch{}}
+addEventListener('focus',relire);
 
 (async()=>{
  document.querySelector('.marque').innerHTML=LOGOS.stardex.replace('<svg','<svg aria-hidden="true"')+'Stardex';document.querySelector('.loupe').innerHTML=ic('search');$('regl').innerHTML=ic('adjustments');
  try{etat=await lireEtat()}catch{dire($t`Stardex ne répond pas. Ferme cette fenêtre, puis relance-le.`)}
- await choisirLangue(etat.langue);indexer();theme();dessiner();presence();chercherMaj();
+ await Promise.all([choisirLangue(etat.langue),lireAvatar()]);indexer();theme();dessiner();presence();chercherMaj();
 })();
