@@ -1,7 +1,9 @@
 // Les langues. Le texte français sert de clé : $t`Bonjour ${nom}` cherche « Bonjour {0} » dans langues/<code>.json, et reste en français s'il manque.
 // Pour ajouter une langue : écrire son fichier dans langues/, puis son nom ici. « node essais/textes.js » dit ce qui manque.
-const LANGUES={fr:'Français'};
+const LANGUES={en:'English',fr:'Français',es:'Español',pt:'Português',de:'Deutsch'};
 let langue='fr',DICO={};
+// Le français met une espace avant les deux-points, pas les autres langues.
+const DEUX=()=>langue==='fr'?' : ':': ';
 function $t(s,...a){const k=Array.isArray(s)?s.map((x,i)=>x+(i<a.length?`{${i}}`:'')).join(''):s;return(DICO[k]||k||'').replace(/\{(\d)\}/g,(m,i)=>i in a?a[i]:m)}
 
 // « auto » suit Windows ; une langue que Stardex n'a pas donne l'anglais, ou le français tant que l'anglais n'existe pas.

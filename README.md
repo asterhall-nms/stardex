@@ -12,14 +12,13 @@ Learn by trying: flip the switches, watch the power flow, and see how each circu
 
 **[Download the latest version](https://github.com/clement669/stardex/releases/latest)** (Windows, free, no installer)
 
-*The app is in French only for now. More languages will follow.*
-
 ## What it does
 
 - **Shows logic circuits in 3D.** Every logic gate and eight handy circuits (day sensor, keypad door, airlock, memory button…) with the game's own parts. Use the switches yourself, or watch the build step by step.
-- **Explains our mods and tools** with pages you can play with: Blocs Logiques, Chantiers Express, No Man's Bill, Starwright and Startuner.
+- **Explains our mods and tools** with pages you can play with: Logic Blocks, Express Works, No Man's Bill, Starwright and Startuner.
 - **Finds everything from one search box.** Press Ctrl K anywhere.
 - **Works alone, and better with the others.** It opens [Starwright](https://github.com/clement669/nms-save-editor) and [Startuner](https://github.com/clement669/nms-mod-config-menu), shows both in its *Asterhall* panel (the name of the suite), and puts the mods you have installed first.
+- **Speaks your language**: English, French, Spanish, Portuguese or German. It follows Windows, and you can change it in the settings.
 
 Stardex never writes to your save, your mods or the game.
 
