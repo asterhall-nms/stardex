@@ -187,11 +187,11 @@ The name, the author and the settings of the mod are in nmsMCM_infos.txt.
   @name.es Sensor de puerta automática
   @name.pt Sensor de porta automática
   @name.de Sensor für automatische Tür
-  @info Power is cut when a player on foot is less than 2 metres away, so the door opens. Place it near the ground, right against the door.
-  @info.fr Le courant se coupe quand un joueur à pied est à moins de 2 mètres : la porte s’ouvre. À poser près du sol, tout contre la porte.
-  @info.es La corriente se corta cuando un jugador a pie está a menos de 2 metros: la puerta se abre. Colócalo cerca del suelo, pegado a la puerta.
-  @info.pt A energia é cortada quando um jogador a pé está a menos de 2 metros: a porta abre. Coloque-o perto do chão, bem junto à porta.
-  @info.de Der Strom wird unterbrochen, wenn ein Spieler zu Fuß näher als 2 Meter ist: Die Tür öffnet sich. Setze ihn in Bodennähe direkt an die Tür.
+  @info Power is cut when a player on foot is less than 3 metres away, on either side: the door opens. Place it near the ground, right against the door.
+  @info.fr Le courant se coupe quand un joueur à pied est à moins de 3 mètres, d’un côté ou de l’autre : la porte s’ouvre. À poser près du sol, tout contre la porte.
+  @info.es La corriente se corta cuando un jugador a pie está a menos de 3 metros, a cualquier lado: la puerta se abre. Colócalo cerca del suelo, pegado a la puerta.
+  @info.pt A energia é cortada quando um jogador a pé está a menos de 3 metros, de qualquer lado: a porta abre. Coloque-o perto do chão, bem junto à porta.
+  @info.de Der Strom wird unterbrochen, wenn ein Spieler zu Fuß auf einer der beiden Seiten näher als 3 Meter ist: Die Tür öffnet sich. Setze ihn in Bodennähe direkt an die Tür.
   @image bloc-porte.webp
   @circuit bloc-porte
 

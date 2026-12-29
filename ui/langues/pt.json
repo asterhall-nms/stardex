@@ -409,7 +409,7 @@
  "Il remplace un interrupteur : place-le sur le trajet du courant, ou relie-le à une commande. La distance se règle dans Startuner.": "Ele substitui um interruptor: coloque-o no caminho da energia ou ligue-o a um controle. A distância é ajustada no Startuner.",
  "Ici, l’attente est raccourcie : la lampe s’éteint au bout de 4 secondes. La durée se règle dans Startuner.": "Aqui a espera é mais curta: a lâmpada apaga depois de 4 segundos. A duração é ajustada no Startuner.",
  "Capteur de porte automatique": "Sensor de porta automática",
- "La porte s’ouvre quand un joueur à pied est à moins de 2 mètres, puis se referme.": "A porta abre quando um jogador a pé está a menos de 2 metros e depois se fecha.",
+ "La porte s’ouvre quand un joueur à pied est à moins de 3 mètres, d’un côté ou de l’autre, puis se referme.": "A porta abre quando um jogador a pé está a menos de 3 metros, de qualquer lado, e depois se fecha.",
  "Relie l’autre prise de côté à la porte.": "Ligue a outra entrada lateral à porta.",
  "Une porte électrique est fermée quand elle reçoit du courant : le capteur le coupe donc à ton approche. Pose-le près du sol, tout contre la porte. La distance se règle dans Startuner.": "Uma porta elétrica fica fechada quando recebe energia: por isso o sensor a corta quando você se aproxima. Coloque-o perto do chão, bem junto à porta. A distância é ajustada no Startuner.",
  "Générateur infini": "Gerador infinito",
