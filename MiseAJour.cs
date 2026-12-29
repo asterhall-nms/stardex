@@ -9,7 +9,9 @@ namespace Stardex;
 /// <summary>Cherche une version plus récente sur GitHub, la contrôle, puis remplace les fichiers de l'application.</summary>
 public static partial class MiseAJour
 {
+    // Le dépôt doit rejoindre l'organisation asterhall-nms : GitHub redirigera la recherche, mais donnera des téléchargements à la nouvelle adresse.
     const string Depot = "clement669/stardex";
+    static readonly string[] Depots = [Depot, "asterhall-nms/stardex"];
     const long Limite = 250L << 20;
     public static string Version { get; } = typeof(MiseAJour).Assembly.GetName().Version!.ToString(3);
 
@@ -18,11 +20,13 @@ public static partial class MiseAJour
     // Les essais remplacent GitHub par un serveur local. Toute autre adresse est ignorée.
     static readonly string? Essai = Environment.GetEnvironmentVariable("STARDEX_ESSAI_MAJ") is { } e && e.StartsWith("http://127.0.0.1:") ? e : null;
     static string Api => Essai ?? "https://api.github.com";
-    static string Telechargements => (Essai ?? "https://github.com") + "/" + Depot + "/releases/download/";
+    /// <summary>Vrai seulement pour une archive de cette version, publiée dans l'un de nos deux dépôts.</summary>
+    static bool DeChezNous(string url, string tag) => Depots.Select(d => $"{Essai ?? "https://github.com"}/{d}/releases/download/{tag}/").Any(d => url.StartsWith(d, StringComparison.Ordinal) && Archive().IsMatch(url[d.Length..]));
 
     [GeneratedRegex(@"^v?(\d{1,5})\.(\d{1,5})\.(\d{1,5})$")] private static partial Regex Numero();
     // Seuls ces fichiers sont remplacés : l'archive ne peut rien écrire ailleurs.
     [GeneratedRegex(@"^(Stardex\.exe|LISEZMOI\.md|LICENSE)$")] private static partial Regex Permis();
+    [GeneratedRegex(@"^[A-Za-z0-9][A-Za-z0-9._-]*\.zip\z")] private static partial Regex Archive();
     static Version? Lire(string s) => Numero().IsMatch(s) ? System.Version.Parse(s.TrimStart('v')) : null;
 
     static HttpClient Client(TimeSpan delai) { var c = new HttpClient { Timeout = delai }; c.DefaultRequestHeaders.UserAgent.ParseAdd("Stardex/" + Version); return c; }
@@ -40,7 +44,7 @@ public static partial class MiseAJour
             foreach (var a in o.GetProperty("assets").EnumerateArray())
             {
                 string url = a.GetProperty("browser_download_url").GetString() ?? "", empreinte = a.TryGetProperty("digest", out var d) ? d.GetString() ?? "" : "";
-                if (url.StartsWith(Telechargements) && url.EndsWith(".zip"))
+                if (DeChezNous(url, tag))
                     return new(v.ToString(3), o.TryGetProperty("body", out var n) ? n.GetString() ?? "" : "", v > System.Version.Parse(Version), url, empreinte, a.GetProperty("size").GetInt64());
             }
             return new(v.ToString(3), "", false, "", "", 0);
