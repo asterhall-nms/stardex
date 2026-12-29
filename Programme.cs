@@ -52,13 +52,14 @@ static IResult Json(string s) => Results.Text(s, "application/json", Encoding.UT
 static async Task<string> Lu(HttpRequest r, string champ) { using var q = await JsonDocument.ParseAsync(r.Body); return q.RootElement.GetProperty(champ).GetString() ?? ""; }
 
 app.MapGet("/api/ici", () => Json($"{{\"actuelle\":\"{MiseAJour.Version}\"}}"));
-app.MapGet("/api/etat", () => Json($"{{\"version\":\"{MiseAJour.Version}\",\"theme\":{Texte(Reglages.Lire("theme"))},\"langue\":{Texte(Reglages.Lire("langue"))},\"derniere\":{Texte(Reglages.Page(Reglages.Lire("derniere")))},\"outils\":{{\"save-editor\":{Oui(Liaison.Present("save-editor"))},\"mod-settings\":{Oui(Liaison.Present("mod-settings"))}}},\"profil\":{(Liaison.Profil() is { } pr ? $"{{\"pseudo\":{Texte(pr.Pseudo)},\"version\":{pr.Version}}}" : "null")},\"mods\":["
+app.MapGet("/api/etat", () => Json($"{{\"version\":\"{MiseAJour.Version}\",\"theme\":{Texte(Reglages.Lire("theme"))},\"langue\":{Texte(Reglages.Lire("langue"))},\"bandeau\":{Texte(Reglages.Lire("bandeau"))},\"derniere\":{Texte(Reglages.Page(Reglages.Lire("derniere")))},\"outils\":{{\"save-editor\":{Oui(Liaison.Present("save-editor"))},\"mod-settings\":{Oui(Liaison.Present("mod-settings"))}}},\"profil\":{(Liaison.Profil() is { } pr ? $"{{\"pseudo\":{Texte(pr.Pseudo)},\"version\":{pr.Version}}}" : "null")},\"mods\":["
     + string.Join(",", Jeu.Mods(dossierJeu).Select(m => $"{{\"dossier\":{Texte(m.Dossier)},\"nom\":{Texte(m.Nom)},\"actif\":{Oui(m.Actif)}}}")) + "]}"));
 app.MapPost("/api/theme", async (HttpRequest r) =>
 {
     string t = await Lu(r, "theme"); if (t is not ("auto" or "clair" or "sombre")) throw new Refus("Thème inconnu.");
     lock (verrou) Reglages.Ecrire("theme", t); return Json("{}");
 });
+app.MapPost("/api/bandeau", async (HttpRequest r) => { string b = await Lu(r, "bandeau") == "mince" ? "mince" : ""; lock (verrou) Reglages.Ecrire("bandeau", b); return Json("{}"); });
 app.MapPost("/api/langue", async (HttpRequest r) =>
 {
     string l = await Lu(r, "langue"); if (l != "auto" && !(l.Length == 2 && l.All(char.IsAsciiLetterLower))) throw new Refus("Langue inconnue.");

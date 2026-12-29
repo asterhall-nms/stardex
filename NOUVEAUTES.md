@@ -4,31 +4,36 @@
 
 ### English
 
-- The 3D view now shows every block of the Logic Blocks mod: AND and NOR gates with 3 or 4 inputs, presence, daylight and storm sensors, automatic door sensor, blinker, timer button and infinite generator.
+- The 3D view now shows 13 blocks of the Logic Blocks mod instead of 3, including AND and NOR gates with 3 or 4 inputs, presence, daylight and storm sensors, automatic door sensor, blinker, timer button and infinite generator.
+- The menu can be collapsed into a strip of icons, with the chevron or Ctrl B. Hover over an icon to see what it opens.
 - The mod's page also describes its two trial blocks.
 - New license: Stardex is still free to use, change and share, but it may not be sold (PolyForm Noncommercial).
 
 ### Français
 
-- La vue 3D montre maintenant tous les blocs du mod Blocs Logiques : portes ET et NON-OU à 3 ou 4 entrées, capteurs de présence, de jour, de tempête et de porte automatique, clignotant, bouton à minuterie et générateur infini.
+- La vue 3D montre maintenant 13 blocs du mod Blocs Logiques au lieu de 3, dont les portes ET et NON-OU à 3 ou 4 entrées, les capteurs de présence, de jour, de tempête et de porte automatique, le clignotant, le bouton à minuterie et le générateur infini.
+- Le menu se réduit à une bande d'icônes, avec le chevron ou Ctrl B. Survole une icône pour voir ce qu'elle ouvre.
 - La page du mod présente aussi ses deux blocs d'essai.
 - Nouvelle licence : tu peux toujours utiliser, modifier et partager Stardex gratuitement, mais pas le vendre (PolyForm Noncommercial).
 
 ### Español
 
-- La vista 3D muestra ahora todos los bloques del mod Logic Blocks: puertas Y y NO-O de 3 o 4 entradas, sensores de presencia, de luz del día, de tormenta y de puerta automática, intermitente, botón con temporizador y generador infinito.
+- La vista 3D muestra ahora 13 bloques del mod Logic Blocks en lugar de 3, entre ellos puertas Y y NO-O de 3 o 4 entradas, sensores de presencia, de luz del día, de tormenta y de puerta automática, intermitente, botón con temporizador y generador infinito.
+- El menú se contrae en una franja de iconos, con la flecha o Ctrl B. Pasa el ratón por un icono para ver qué abre.
 - La página del mod presenta también sus dos bloques de prueba.
 - Nueva licencia: puedes seguir usando, modificando y compartiendo Stardex gratis, pero no venderlo (PolyForm Noncommercial).
 
 ### Português
 
-- A visão 3D agora mostra todos os blocos do mod Logic Blocks: portas E e NÃO-OU de 3 ou 4 entradas, sensores de presença, de luz do dia, de tempestade e de porta automática, pisca-pisca, botão com temporizador e gerador infinito.
+- A visão 3D agora mostra 13 blocos do mod Logic Blocks em vez de 3, entre eles portas E e NÃO-OU de 3 ou 4 entradas, sensores de presença, de luz do dia, de tempestade e de porta automática, pisca-pisca, botão com temporizador e gerador infinito.
+- O menu pode ser recolhido em uma faixa de ícones, com a seta ou Ctrl B. Passe o mouse sobre um ícone para ver o que ele abre.
 - A página do mod também apresenta seus dois blocos de teste.
 - Nova licença: você continua podendo usar, modificar e compartilhar o Stardex de graça, mas não vender (PolyForm Noncommercial).
 
 ### Deutsch
 
-- Die 3D-Ansicht zeigt jetzt alle Blöcke der Mod Logic Blocks: UND- und NICHT-ODER-Gatter mit 3 oder 4 Eingängen, Sensoren für Anwesenheit, Tageslicht, Sturm und automatische Türen, Blinker, Knopf mit Zeitschaltung und unendlicher Generator.
+- Die 3D-Ansicht zeigt jetzt 13 statt 3 Blöcke der Mod Logic Blocks, darunter UND- und NICHT-ODER-Gatter mit 3 oder 4 Eingängen, Sensoren für Anwesenheit, Tageslicht, Sturm und automatische Türen, Blinker, Knopf mit Zeitschaltung und unendlicher Generator.
+- Das Menü lässt sich mit dem Pfeil oder Strg B auf eine Leiste mit Symbolen verkleinern. Fahre über ein Symbol, um zu sehen, was es öffnet.
 - Die Seite der Mod stellt auch ihre beiden Testblöcke vor.
 - Neue Lizenz: Du darfst Stardex weiter kostenlos nutzen, ändern und teilen, aber nicht verkaufen (PolyForm Noncommercial).
 

@@ -37,11 +37,23 @@ function suite(){
 }
 
 function menu(){
- const r=route(),lien=(h,vig,t)=>`<a href="#${h}"${r.page===h||h==='portes'&&r.nom==='portes'?' aria-current="page"':''}>${vig}${t}</a>`;
- $('nav').innerHTML=lien('accueil',ic('home'),$t`Accueil`)+`<h2>${$t`Outils`}</h2>`+lien('portes',ic('circuit-switch-open'),$t`Portes logiques`)
-  +GROUPES.map(g=>`<h2>${NOMS_GROUPES[g]()}</h2>`+WIKI.filter(w=>w.groupe===g).map(w=>lien('wiki/'+w.id,w.logo?logo(w.logo):ic(w.icone),w.titre)).join('')).join('');
+ const r=route(),lien=(h,vig,t)=>`<a href="#${h}"${r.page===h||h==='portes'&&r.nom==='portes'?' aria-current="page"':''}>${vig}<span class="b-texte">${t}</span></a>`,titre=t=>`<h2><span class="b-texte">${t}</span></h2>`;
+ $('nav').innerHTML=lien('accueil',ic('home'),$t`Accueil`)+titre($t`Outils`)+lien('portes',ic('circuit-switch-open'),$t`Portes logiques`)
+  +GROUPES.map(g=>titre(NOMS_GROUPES[g]())+WIKI.filter(w=>w.groupe===g).map(w=>lien('wiki/'+w.id,w.logo?logo(w.logo):ic(w.icone),w.titre)).join('')).join('');
  suite();$('regl').toggleAttribute('aria-current',r.nom==='reglages');boutonMaj(r);boutonProfil();
 }
+
+// Le menu se réduit à une bande d'icônes : bandeau.js, commun à nos logiciels. Ici, ce que disent l'infobulle et le volet de chaque icône.
+let bandeau=null;
+function decrire(a){
+ const [nom,id]=a.hash.slice(1).split('/'),titre=a.textContent;
+ if(nom==='accueil')return{titre,texte:$t`Tes montages, les mods et les outils, en un coup d’œil.`};
+ if(nom==='wiki')return{titre,texte:wiki(id).resume};
+ const ici=route().page;return{titre,texte:$t`Des montages électriques en 3D, à actionner toi-même.`,contenu:Object.values(GROUPES_M).map(([n,l])=>`<h3>${n()}</h3>`+l.map(k=>`<a href="#portes/${k}"${ici==='portes/'+k?' aria-current="page"':''}>${MONTAGES[k][0]}</a>`).join('')).join('')}}
+function poserBandeau(){
+ bandeau=creerBandeau({boite:document.querySelector('.bandeau'),decrire,verre:poserVerre,textes:()=>({reduire:$t`Réduire le menu`,agrandir:$t`Agrandir le menu`}),
+  change:mince=>{etat.bandeau=mince?'mince':'';api('bandeau',{bandeau:etat.bandeau}).catch(x=>dire(x.message))}});
+ bandeau.regler(etat.bandeau==='mince',false)}
 
 // Les notes d'une version sont écrites par langue, sous « ### Français », « ### English »… On garde la sienne, sinon l'anglais.
 function notes(t){
@@ -148,5 +160,5 @@ addEventListener('focus',relire);
 (async()=>{
  document.querySelector('.marque').innerHTML=LOGOS.stardex.replace('<svg','<svg aria-hidden="true"')+'Stardex';document.querySelector('.loupe').innerHTML=ic('search');$('regl').innerHTML=ic('adjustments');
  try{etat=await lireEtat()}catch{dire($t`Stardex ne répond pas. Ferme cette fenêtre, puis relance-le.`)}
- await Promise.all([choisirLangue(etat.langue),lireAvatar()]);indexer();theme();dessiner();presence();chercherMaj();
+ await Promise.all([choisirLangue(etat.langue),lireAvatar()]);indexer();theme();dessiner();poserBandeau();presence();chercherMaj();
 })();

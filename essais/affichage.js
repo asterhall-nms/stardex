@@ -15,7 +15,7 @@ let ko=0;const ok=(n,v,d='')=>{if(!v)ko++;console.log((v?'ok ':'KO ')+langue+' '
     for(const x of await p.evaluate(()=>{const r=[],W=innerWidth;if(document.documentElement.scrollWidth>W+1)r.push('la page déborde');
      for(const e of document.querySelectorAll('body *')){if(!e.checkVisibility({visibilityProperty:true})||e.closest('svg,canvas,.scene .vue')||!e.innerText)continue;const c=getComputedStyle(e),b=e.getBoundingClientRect();
       if(!b.width||c.display==='inline')continue;
-      if(e.scrollWidth>e.clientWidth+2&&!/auto|scroll/.test(c.overflowX))r.push('trop large : '+(e.id||e.className||e.tagName)+' « '+e.innerText.slice(0,50)+' »');
+      if(e.className!=='bandeau'&&e.scrollWidth>e.clientWidth+2&&!/auto|scroll/.test(c.overflowX))r.push('trop large : '+(e.id||e.className||e.tagName)+' « '+e.innerText.slice(0,50)+' »');
       if(e.closest('#top')&&e.matches('a,button')&&b.right>W+1)r.push('hors du bandeau : '+e.innerText)}
      // Deux étiquettes de la vue 3D ne doivent pas se recouvrir.
      const t=[],w=document.createTreeWalker(document.querySelector('.calque')||document.createElement('p'),NodeFilter.SHOW_TEXT);
