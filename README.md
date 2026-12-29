@@ -47,4 +47,6 @@ Circuits are checked by simulation. The ones we have tried in the game say so on
 
 ## License
 
-Stardex is free software, under the [AGPL v3](LICENSE). No Man's Sky, its images and its 3D models belong to Hello Games, which is not affiliated with this project.
+Free to use, study, change and share for any noncommercial purpose, under the [PolyForm Noncommercial 1.0.0](LICENSE) license. Selling Stardex, or a program made from it, is not allowed. Versions up to 1.2.0 keep their own license, the AGPL 3.
+
+This license does not cover what belongs to others: the libraries, icons and fonts listed in [LISEZMOI.md](LISEZMOI.md), under their own licenses, and the content of No Man's Sky. No Man's Sky, its images and its 3D models belong to Hello Games, which is not affiliated with this project.

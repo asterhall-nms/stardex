@@ -47,4 +47,6 @@ Les montages sont vérifiés par simulation. Ceux que nous avons essayés en jeu
 
 ## Licence
 
-Stardex est un logiciel libre, sous licence [AGPL v3](LICENSE). No Man's Sky, ses images et ses modèles 3D appartiennent à Hello Games, qui n'est pas lié à ce projet.
+Tu peux utiliser, étudier, modifier et partager Stardex pour tout usage non commercial, sous la licence [PolyForm Noncommercial 1.0.0](LICENSE). Vendre Stardex, ou un programme qui en est tiré, n'est pas permis. Les versions jusqu'à la 1.2.0 gardent leur licence, l'AGPL 3.
+
+Cette licence ne couvre pas ce qui appartient à d'autres : les bibliothèques, icônes et polices citées dans [LISEZMOI.md](LISEZMOI.md), sous leurs propres licences, et le contenu de No Man's Sky. No Man's Sky, ses images et ses modèles 3D appartiennent à Hello Games, qui n'est pas lié à ce projet.

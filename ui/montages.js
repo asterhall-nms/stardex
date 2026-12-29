@@ -2,6 +2,7 @@
 const alim='Relie le secteur (batterie, générateur ou panneaux solaires) à ';
 const isole='À prendre si A ou B commande aussi autre chose : chaque interrupteur garde son propre signal.';
 const BLOC=[alim+'une prise de côté du bloc, et aux interrupteurs A et B.','Relie A à la commande de devant.','Relie B à la commande de derrière.','Relie l’autre prise de côté à la lampe.'];
+const lampe='Relie l’autre prise de côté à la lampe.',SEUL=[alim+'une prise de côté du bloc.',lampe],QUATRE=[alim+'une prise de côté du bloc, et aux quatre interrupteurs.','Relie A et B aux deux commandes de devant.','Relie C et D aux deux commandes de derrière.',lampe];
 const MONTAGES={
  'non':['NON','La lampe s’allume quand A est éteint.',[alim+'une prise latérale de l’Onduleur, et à l’interrupteur A.','Relie A à la commande de l’Onduleur, la prise du milieu.','Relie l’autre prise latérale de l’Onduleur à la lampe.']],
  'et':['ET','La lampe s’allume si A et B sont allumés tous les deux.',[alim+'l’interrupteur A.','Relie A à l’interrupteur B, à la suite.','Relie B à la lampe.'],'Deux interrupteurs à la suite suffisent. Mais B ne reçoit du courant que si A est allumé : il ne peut rien commander tout seul.'],
@@ -25,13 +26,24 @@ const MONTAGES={
  // Mod Blocs Logiques
  'bloc-et':['Bloc ET','La lampe s’allume si A et B sont allumés tous les deux.',BLOC,'A et B donnent seulement l’ordre. Le courant qui traverse le bloc vient d’ailleurs : chaque interrupteur peut donc commander aussi autre chose.'],
  'bloc-non-ou':['Bloc NON-OU','La lampe s’allume seulement si A et B sont éteints.',BLOC,'Une commande qui n’est pas branchée compte comme éteinte.'],
- 'bloc-a-sans-b':['Bloc A SANS B','La lampe s’allume si A est allumé et que B ne l’est pas.',BLOC,'Pratique pour un arrêt d’urgence : A met en marche, B coupe toujours.']};
+ 'bloc-a-sans-b':['Bloc A SANS B','La lampe s’allume si A est allumé et que B ne l’est pas.',BLOC,'Pratique pour un arrêt d’urgence : A met en marche, B coupe toujours.'],
+ 'bloc-et-3':['Bloc ET à 3 entrées','La lampe s’allume si A, B et C sont allumés tous les trois.',[alim+'une prise de côté du bloc, et aux trois interrupteurs.','Relie A et B aux deux commandes de devant.','Relie C à la commande de derrière.',lampe],'Les lettres écrites sur le bloc indiquent quelle prise est laquelle.'],
+ 'bloc-et-4':['Bloc ET à 4 entrées','La lampe s’allume si les quatre interrupteurs sont allumés.',QUATRE,'Les lettres écrites sur le bloc indiquent quelle prise est laquelle.'],
+ 'bloc-non-ou-4':['Bloc NON-OU à 4 entrées','La lampe s’allume seulement si les quatre interrupteurs sont éteints.',QUATRE,'Une commande qui n’est pas branchée compte comme éteinte : le bloc sert donc aussi pour 3 entrées.'],
+ 'bloc-presence':['Capteur de présence','La lampe s’allume quand un joueur à pied est à moins de 15 mètres.',SEUL,'Il remplace un interrupteur : place-le sur le trajet du courant, ou relie-le à une commande.'],
+ 'bloc-jour':['Capteur de jour','La lampe s’allume la nuit et s’éteint le jour.',['Relie une source qui marche la nuit (batterie ou générateur) à une prise latérale de l’Onduleur.','Relie le Capteur de jour à la commande de l’Onduleur, la prise du milieu.','Relie l’autre prise latérale de l’Onduleur à la lampe.'],'Le capteur donne un courant très faible : il sert à commander, pas à alimenter. Avec un Changement automatique au lieu de l’Onduleur, la lampe s’allume le jour.'],
+ 'bloc-tempete':['Capteur de tempête','La lampe s’allume pendant les tempêtes.',SEUL,'Il remplace un interrupteur : place-le sur le trajet du courant, ou relie-le à une commande.'],
+ 'bloc-clignotant':['Clignotant','La lampe s’allume une seconde, s’éteint une seconde, et recommence.',SEUL,'Un seul bloc suffit, sans boucle à câbler.'],
+ 'bloc-minuterie':['Bouton à minuterie','Un appui allume la lampe pendant 30 secondes.',SEUL,'Ici, l’attente est raccourcie : la lampe s’éteint au bout de 4 secondes.']};
 MONTAGES['va-et-vient'][2]=MONTAGES['ou-exclusif'][2];
-const PORTES_SIMPLES=['non','et','ou','non-et','non-ou','ou-exclusif'],ASTUCES=['jour','presence','va-et-vient','memoire','secours','code','sas','clignotant'],BLOCS=['bloc-et','bloc-non-ou','bloc-a-sans-b'];
+const PORTES_SIMPLES=['non','et','ou','non-et','non-ou','ou-exclusif'],ASTUCES=['jour','presence','va-et-vient','memoire','secours','code','sas','clignotant'],BLOCS=['bloc-et','bloc-et-3','bloc-et-4','bloc-non-ou','bloc-non-ou-4','bloc-a-sans-b','bloc-presence','bloc-jour','bloc-tempete','bloc-clignotant','bloc-minuterie'];
 // Ce qui est établi pour chaque montage. Sans entrée : câblage vérifié par simulation seulement.
 const ESSAYES=['ou','ou-isole','bloc-et','bloc-non-ou'],HAD='https://had.sh/nomanssky-howto-',SOURCES={jour:[HAD+'day-or-night/','Un tutoriel de joueur montre ce montage'],clignotant:[HAD+'2-alternating-lights/','Un tutoriel de joueur montre ce principe'],memoire:[HAD+'latch-and-flip-flop/','Un tutoriel de joueur montre une mémoire de ce type'],code:[HAD+'doors/','Le sens de la porte vient d’un tutoriel de joueur'],sas:[HAD+'doors/','Le sens des portes vient d’un tutoriel de joueur']};
 // « À toi de jouer » : [consigne, condition sur l'état, consignes déjà faites].
 const DEFIS={'bloc-et':[['Allume seulement A : la lampe reste éteinte.',e=>e.A&&!e.B],['Allume A et B : la lampe s’allume.',e=>e.A&&e.B]],
  'bloc-non-ou':[['Allume A : la lampe s’éteint.',e=>e.A],['Éteins A et B : elle se rallume.',(e,f)=>f[0]&&!e.A&&!e.B]],
  'bloc-a-sans-b':[['Allume seulement A : la lampe s’allume.',e=>e.A&&!e.B],['Allume B aussi : il coupe tout.',(e,f)=>f[0]&&e.A&&e.B]],
+ 'bloc-et-3':[['Allume seulement A et B : la lampe reste éteinte.',e=>e.A&&e.B&&!e.C],['Allume aussi C : la lampe s’allume.',e=>e.A&&e.B&&e.C]],
+ 'bloc-et-4':[['Allume A, B et C : la lampe reste éteinte.',e=>e.A&&e.B&&e.C&&!e.D],['Allume aussi D : la lampe s’allume.',e=>e.A&&e.B&&e.C&&e.D]],
+ 'bloc-non-ou-4':[['Allume un seul interrupteur : la lampe s’éteint.',e=>[e.A,e.B,e.C,e.D].filter(Boolean).length===1],['Éteins tout : elle se rallume.',(e,f)=>f[0]&&!e.A&&!e.B&&!e.C&&!e.D]],
  non:[['Allume A : la lampe s’éteint.',e=>e.A],['Éteins A : elle se rallume.',(e,f)=>f[0]&&!e.A]]};

@@ -1,5 +1,37 @@
 # Nouveautés
 
+## 1.3.0
+
+### English
+
+- The 3D view now shows every block of the Logic Blocks mod: AND and NOR gates with 3 or 4 inputs, presence, daylight and storm sensors, blinker and timer button.
+- The mod's page also describes its two trial blocks.
+- New license: Stardex is still free to use, change and share, but it may not be sold (PolyForm Noncommercial).
+
+### Français
+
+- La vue 3D montre maintenant tous les blocs du mod Blocs Logiques : portes ET et NON-OU à 3 ou 4 entrées, capteurs de présence, de jour et de tempête, clignotant et bouton à minuterie.
+- La page du mod présente aussi ses deux blocs d'essai.
+- Nouvelle licence : tu peux toujours utiliser, modifier et partager Stardex gratuitement, mais pas le vendre (PolyForm Noncommercial).
+
+### Español
+
+- La vista 3D muestra ahora todos los bloques del mod Logic Blocks: puertas Y y NO-O de 3 o 4 entradas, sensores de presencia, de luz del día y de tormenta, intermitente y botón con temporizador.
+- La página del mod presenta también sus dos bloques de prueba.
+- Nueva licencia: puedes seguir usando, modificando y compartiendo Stardex gratis, pero no venderlo (PolyForm Noncommercial).
+
+### Português
+
+- A visão 3D agora mostra todos os blocos do mod Logic Blocks: portas E e NÃO-OU de 3 ou 4 entradas, sensores de presença, de luz do dia e de tempestade, pisca-pisca e botão com temporizador.
+- A página do mod também apresenta seus dois blocos de teste.
+- Nova licença: você continua podendo usar, modificar e compartilhar o Stardex de graça, mas não vender (PolyForm Noncommercial).
+
+### Deutsch
+
+- Die 3D-Ansicht zeigt jetzt alle Blöcke der Mod Logic Blocks: UND- und NICHT-ODER-Gatter mit 3 oder 4 Eingängen, Sensoren für Anwesenheit, Tageslicht und Sturm, Blinker und Knopf mit Zeitschaltung.
+- Die Seite der Mod stellt auch ihre beiden Testblöcke vor.
+- Neue Lizenz: Du darfst Stardex weiter kostenlos nutzen, ändern und teilen, aber nicht verkaufen (PolyForm Noncommercial).
+
 ## 1.2.0
 
 ### English

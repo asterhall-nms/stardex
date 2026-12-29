@@ -70,7 +70,7 @@ const PAGES={
  reglages(z){
   z.innerHTML=`<h1>${$t`Réglages`}</h1><div class="regl"><section class="carte"><h2>${$t`Apparence`}</h2><div class="seg" role="group" aria-label="${$t`Thème`}">${[['auto',$t`Comme Windows`],['clair',$t`Clair`],['sombre',$t`Sombre`]].map(([k,n])=>`<button data-theme-choix="${k}" aria-pressed="${etat.theme===k}">${n}</button>`).join('')}</div></section>
   ${Object.keys(LANGUES).length>1?`<section class="carte"><h2>${$t`Langue`}</h2><select class="btn" id="choixLangue" aria-label="${$t`Langue`}"><option value="auto">${$t`Comme Windows`}</option>${Object.entries(LANGUES).map(([k,n])=>`<option value="${k}" lang="${k}"${etat.langue===k?' selected':''}>${n}</option>`).join('')}</select></section>`:''}
-  <section class="carte"><h2>${$t`À propos`}</h2><p>${$t`Stardex est un logiciel libre, sous licence AGPL. No Man’s Sky, ses images et ses modèles appartiennent à Hello Games, qui n’est pas lié à ce projet. Icônes : Tabler. Affichage 3D : three.js.`}</p></section></div>`;return $t`Réglages`},
+  <section class="carte"><h2>${$t`À propos`}</h2><p>${$t`Stardex est gratuit : tu peux l’utiliser, le modifier et le partager, mais pas le vendre (licence PolyForm Noncommercial). No Man’s Sky, ses images et ses modèles appartiennent à Hello Games, qui n’est pas lié à ce projet. Icônes : Tabler. Affichage 3D : three.js.`}</p></section></div>`;return $t`Réglages`},
  'mises-a-jour'(z){
   const neuf=maj?.nouvelle,l=notes(maj?.notes||'');
   z.innerHTML=`<h1>${$t`Mises à jour`}</h1><p class="sous">${$t`Tu utilises la version ${esc(etat.version)}.`} ${neuf?'':maj?$t`C’est la dernière.`:esc(majErreur||$t`Je cherche une nouvelle version…`)}</p>
