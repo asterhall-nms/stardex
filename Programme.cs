@@ -52,13 +52,17 @@ static IResult Json(string s) => Results.Text(s, "application/json", Encoding.UT
 static async Task<string> Lu(HttpRequest r, string champ) { using var q = await JsonDocument.ParseAsync(r.Body); return q.RootElement.GetProperty(champ).GetString() ?? ""; }
 
 app.MapGet("/api/ici", () => Json($"{{\"actuelle\":\"{MiseAJour.Version}\"}}"));
-app.MapGet("/api/etat", () => Json($"{{\"version\":\"{MiseAJour.Version}\",\"theme\":{Texte(Reglages.Lire("theme"))},\"langue\":{Texte(Reglages.Lire("langue"))},\"derniere\":{Texte(Reglages.Page(Reglages.Lire("derniere")))},\"outils\":{{\"save-editor\":{Oui(Liaison.Present("save-editor"))},\"mod-settings\":{Oui(Liaison.Present("mod-settings"))}}},\"profil\":{(Liaison.Profil() is { } pr ? $"{{\"pseudo\":{Texte(pr.Pseudo)},\"version\":{pr.Version}}}" : "null")},\"mods\":["
+app.MapGet("/api/etat", () => Json($"{{\"version\":\"{MiseAJour.Version}\",\"theme\":{Texte(Reglages.Lire("theme"))},\"langue\":{Texte(Reglages.Lire("langue"))},\"bandeau\":{Texte(Reglages.Lire("bandeau"))},\"derniere\":{Texte(Reglages.Page(Reglages.Lire("derniere")))},\"outils\":{{\"save-editor\":{Oui(Liaison.Present("save-editor"))},\"mod-settings\":{Oui(Liaison.Present("mod-settings"))}}},\"profil\":{(Liaison.Profil() is { } pr ? $"{{\"pseudo\":{Texte(pr.Pseudo)},\"version\":{pr.Version}}}" : "null")},\"mods\":["
     + string.Join(",", Jeu.Mods(dossierJeu).Select(m => $"{{\"dossier\":{Texte(m.Dossier)},\"nom\":{Texte(m.Nom)},\"actif\":{Oui(m.Actif)}}}")) + "]}"));
+// Les fiches que nos mods apportent à Stardex, et leurs images.
+app.MapGet("/api/fiches", () => Json("[" + string.Join(",", Jeu.Fiches(dossierJeu).Select(f => $"{{\"dossier\":{Texte(f.Mod.Dossier)},\"actif\":{Oui(f.Mod.Actif)},\"wiki\":{Texte(f.Wiki)},\"infos\":{Texte(f.Infos)}}}")) + "]"));
+app.MapGet("/api/fiche-image", (string dossier, string nom) => Jeu.Image(dossierJeu, dossier, nom) is { } i ? Results.Bytes(i, nom.EndsWith(".png") ? "image/png" : "image/webp") : Results.NoContent());
 app.MapPost("/api/theme", async (HttpRequest r) =>
 {
     string t = await Lu(r, "theme"); if (t is not ("auto" or "clair" or "sombre")) throw new Refus("Thème inconnu.");
     lock (verrou) Reglages.Ecrire("theme", t); return Json("{}");
 });
+app.MapPost("/api/bandeau", async (HttpRequest r) => { string b = await Lu(r, "bandeau") == "mince" ? "mince" : ""; lock (verrou) Reglages.Ecrire("bandeau", b); return Json("{}"); });
 app.MapPost("/api/langue", async (HttpRequest r) =>
 {
     string l = await Lu(r, "langue"); if (l != "auto" && !(l.Length == 2 && l.All(char.IsAsciiLetterLower))) throw new Refus("Langue inconnue.");
@@ -106,7 +110,7 @@ _ = Task.Run(async () =>
 app.MapGet("/{**p}", (string? p) =>
 {
     p = string.IsNullOrEmpty(p) ? "index.html" : p; Stream? s = typeof(Jeu).Assembly.GetManifestResourceStream("ui/" + p);
-    return s == null ? Results.NotFound() : Results.Stream(s, Path.GetExtension(p) switch { ".html" => "text/html; charset=utf-8", ".js" => "text/javascript; charset=utf-8", ".css" => "text/css; charset=utf-8", ".json" => "application/json; charset=utf-8", ".webp" => "image/webp", ".svg" => "image/svg+xml", ".ico" => "image/x-icon", ".woff2" => "font/woff2", _ => "application/octet-stream" });
+    return s == null ? Results.NotFound() : Results.Stream(s, Path.GetExtension(p) switch { ".html" => "text/html; charset=utf-8", ".js" => "text/javascript; charset=utf-8", ".css" => "text/css; charset=utf-8", ".json" => "application/json; charset=utf-8", ".webp" => "image/webp", ".svg" => "image/svg+xml", ".txt" => "text/plain; charset=utf-8", ".ico" => "image/x-icon", ".woff2" => "font/woff2", _ => "application/octet-stream" });
 });
 
 app.Start();

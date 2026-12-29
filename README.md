@@ -15,7 +15,7 @@ Learn by trying: flip the switches, watch the power flow, and see how each circu
 ## What it does
 
 - **Shows logic circuits in 3D.** Every logic gate and eight handy circuits (day sensor, keypad door, airlock, memory button…) with the game's own parts. Use the switches yourself, or watch the build step by step.
-- **Explains our mods and tools** with pages you can play with: Logic Blocks, Express Works, No Man's Bill, Starwright and Startuner.
+- **Explains our mods and tools** with pages you can play with: Asterhall Circuits, Express Works, No Man's Bill, Starwright and Startuner.
 - **Finds everything from one search box.** Press Ctrl K anywhere.
 - **Works alone, and better with the others.** It opens [Starwright](https://github.com/clement669/nms-save-editor) and [Startuner](https://github.com/clement669/nms-mod-config-menu), shows both in its *Asterhall* panel (the name of the suite), and puts the mods you have installed first.
 - **Speaks your language**: English, French, Spanish, Portuguese or German. It follows Windows, and you can change it in the settings.
@@ -47,4 +47,6 @@ Circuits are checked by simulation. The ones we have tried in the game say so on
 
 ## License
 
-Stardex is free software, under the [AGPL v3](LICENSE). No Man's Sky, its images and its 3D models belong to Hello Games, which is not affiliated with this project.
+Free to use, study, change and share for any noncommercial purpose, under the [PolyForm Noncommercial 1.0.0](LICENSE) license. Selling Stardex, or a program made from it, is not allowed. Versions up to 1.2.0 keep their own license, the AGPL 3.
+
+This license does not cover what belongs to others: the libraries, icons and fonts listed in [LISEZMOI.md](LISEZMOI.md), under their own licenses, and the content of No Man's Sky. No Man's Sky, its images and its 3D models belong to Hello Games, which is not affiliated with this project.

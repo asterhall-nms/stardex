@@ -1,0 +1,130 @@
+This file talks to Startuner, an optional tool. The game doesn't use it.
+Players: nothing to change here. Keep the line "@mod Logic Blocks" as it is: it is how Asterhall recognises this mod.
+
+@mod Logic Blocks
+@mod.en Asterhall Circuits
+@mod.fr Asterhall Circuits
+@mod.es Asterhall Circuits
+@mod.pt Asterhall Circuits
+@mod.de Asterhall Circuits
+@author Clément Gagnot
+@about Version 3. Adds compact logic blocks and sensors to the power tab of the build menu: AND, NOR, A without B, presence, automatic door, storm, daylight, blinker, timer button and an infinite generator. Keep it installed as long as your bases use its blocks: without it, they may disappear.
+@about.fr Version 3. Ajoute des blocs logiques et des capteurs compacts au menu de construction, avec les pièces électriques : ET, NON-OU, A sans B, présence, porte automatique, tempête, jour, clignotant, bouton à minuterie et générateur infini. Garde-le installé tant que tes bases utilisent ses blocs : sans lui, ils peuvent disparaître.
+@about.es Versión 3. Añade bloques lógicos y sensores compactos al menú de construcción, junto a las piezas eléctricas: Y, NO-O, A sin B, presencia, puerta automática, tormenta, luz del día, intermitente, botón con temporizador y generador infinito. Mantenlo instalado mientras tus bases usen sus bloques: sin él, pueden desaparecer.
+@about.pt Versão 3. Adiciona blocos lógicos e sensores compactos ao menu de construção, junto às peças elétricas: E, NÃO-OU, A sem B, presença, porta automática, tempestade, luz do dia, pisca-pisca, botão com temporizador e gerador infinito. Mantenha-o instalado enquanto suas bases usarem os blocos: sem ele, eles podem desaparecer.
+@about.de Version 3. Fügt dem Baumenü bei den elektrischen Teilen kompakte Logikblöcke und Sensoren hinzu: UND, NICHT-ODER, A ohne B, Anwesenheit, automatische Tür, Sturm, Tageslicht, Blinker, Knopf mit Zeitschaltung und unendlicher Generator. Lass die Mod installiert, solange deine Basen ihre Blöcke nutzen: Ohne sie können sie verschwinden.
+
+@first
+
+@group CG_PRESENCE Presence sensor
+@group.fr CG_PRESENCE Capteur de présence
+@group.es CG_PRESENCE Sensor de presencia
+@group.pt CG_PRESENCE Sensor de presença
+@group.de CG_PRESENCE Anwesenheitssensor
+@section Presence sensor
+  @section.fr Capteur de présence
+  @section.es Sensor de presencia
+  @section.pt Sensor de presença
+  @section.de Anwesenheitssensor
+@setting CG_PRESENCE/Distance
+  @label Range
+  @label.fr Portée
+  @label.es Alcance
+  @label.pt Alcance
+  @label.de Reichweite
+  @info The current passes when a player on foot is closer than this. Higher detects you from further away. Applies to all your presence sensors.
+  @info.fr Le courant passe quand un joueur à pied est plus près que cette distance. Plus haut, il te détecte de plus loin. Vaut pour tous tes capteurs de présence.
+  @info.es La corriente pasa cuando un jugador a pie está más cerca que esta distancia. Más alto, te detecta desde más lejos. Vale para todos tus sensores de presencia.
+  @info.pt A corrente passa quando um jogador a pé está mais perto do que esta distância. Mais alto, ele detecta você de mais longe. Vale para todos os seus sensores de presença.
+  @info.de Der Strom fließt, wenn ein Spieler zu Fuß näher ist als dieser Wert. Höher erkennt dich der Sensor aus größerer Entfernung. Gilt für alle deine Anwesenheitssensoren.
+  @range 1..50
+  @limits 0.5..100
+  @step 1
+  @unit m
+@setting CG_PRESENCE/Seconds
+  @label Hold time
+  @label.fr Durée de maintien
+  @label.es Tiempo de mantenimiento
+  @label.pt Tempo de espera
+  @label.de Haltezeit
+  @info How long the current keeps passing after the last detection. Higher keeps your lights on longer once you have left.
+  @info.fr Le temps pendant lequel le courant passe encore après la dernière détection. Plus haut, tes lumières restent allumées plus longtemps après ton départ.
+  @info.es El tiempo que la corriente sigue pasando después de la última detección. Más alto, tus luces siguen encendidas más tiempo cuando te vas.
+  @info.pt O tempo em que a corrente continua passando após a última detecção. Mais alto, suas luzes ficam acesas por mais tempo depois que você sai.
+  @info.de So lange fließt der Strom nach der letzten Erkennung weiter. Höher bleiben deine Lichter länger an, nachdem du gegangen bist.
+  @range 1..60
+  @limits 0.5..3600
+  @step 1
+  @unit s
+
+@group CG_PORTE Automatic door sensor
+@group.fr CG_PORTE Capteur de porte automatique
+@group.es CG_PORTE Sensor de puerta automática
+@group.pt CG_PORTE Sensor de porta automática
+@group.de CG_PORTE Sensor für automatische Tür
+@section Automatic door sensor
+  @section.fr Capteur de porte automatique
+  @section.es Sensor de puerta automática
+  @section.pt Sensor de porta automática
+  @section.de Sensor für automatische Tür
+@setting CG_PORTE/Distance
+  @label Range
+  @label.fr Portée
+  @label.es Alcance
+  @label.pt Alcance
+  @label.de Reichweite
+  @info The current is cut, and the door opens, when a player on foot is closer than this. Higher opens the door earlier. Applies to all your door sensors.
+  @info.fr Le courant se coupe, et la porte s'ouvre, quand un joueur à pied est plus près que cette distance. Plus haut, la porte s'ouvre plus tôt. Vaut pour tous tes capteurs de porte.
+  @info.es La corriente se corta, y la puerta se abre, cuando un jugador a pie está más cerca que esta distancia. Más alto, la puerta se abre antes. Vale para todos tus sensores de puerta.
+  @info.pt A corrente é cortada, e a porta abre, quando um jogador a pé está mais perto do que esta distância. Mais alto, a porta abre mais cedo. Vale para todos os seus sensores de porta.
+  @info.de Der Strom wird unterbrochen und die Tür geht auf, wenn ein Spieler zu Fuß näher ist als dieser Wert. Höher öffnet sich die Tür früher. Gilt für alle deine Türsensoren.
+  @warning The distance is measured from the sensor, not from the door. If it is too short, you may have to touch the sensor for the door to open.
+  @warning.fr La distance se mesure depuis le capteur, pas depuis la porte. Trop courte, il faudra peut-être toucher le capteur pour que la porte s'ouvre.
+  @warning.es La distancia se mide desde el sensor, no desde la puerta. Si es demasiado corta, quizá tengas que tocar el sensor para que la puerta se abra.
+  @warning.pt A distância é medida a partir do sensor, não da porta. Se for curta demais, talvez você precise encostar no sensor para a porta abrir.
+  @warning.de Die Entfernung wird vom Sensor aus gemessen, nicht von der Tür. Ist sie zu kurz, musst du den Sensor vielleicht berühren, damit die Tür aufgeht.
+  @range 1..10
+  @limits 0.5..100
+  @step 0.5
+  @unit m
+@setting CG_PORTE/Seconds
+  @label Hold time
+  @label.fr Durée de maintien
+  @label.es Tiempo de mantenimiento
+  @label.pt Tempo de espera
+  @label.de Haltezeit
+  @info How long the door stays open after the last detection. Higher closes it later behind you.
+  @info.fr Le temps pendant lequel la porte reste ouverte après la dernière détection. Plus haut, elle se referme plus tard derrière toi.
+  @info.es El tiempo que la puerta sigue abierta después de la última detección. Más alto, se cierra más tarde detrás de ti.
+  @info.pt O tempo em que a porta fica aberta após a última detecção. Mais alto, ela fecha mais tarde atrás de você.
+  @info.de So lange bleibt die Tür nach der letzten Erkennung offen. Höher schließt sie sich später hinter dir.
+  @range 1..30
+  @limits 0.5..3600
+  @step 0.5
+  @unit s
+
+@group ON Timer button
+@group.fr ON Bouton à minuterie
+@group.es ON Botón con temporizador
+@group.pt ON Botão com temporizador
+@group.de ON Knopf mit Zeitschaltung
+@section Timer button
+  @section.fr Bouton à minuterie
+  @section.es Botón con temporizador
+  @section.pt Botão com temporizador
+  @section.de Knopf mit Zeitschaltung
+@setting ON/Seconds
+  @label Delay before switching off
+  @label.fr Délai avant l'arrêt
+  @label.es Tiempo antes de apagarse
+  @label.pt Tempo até desligar
+  @label.de Zeit bis zum Ausschalten
+  @info How long the current passes after you press the button. Higher keeps it on longer. Applies to all your timer buttons, not to the game's own button.
+  @info.fr Le temps pendant lequel le courant passe après une pression sur le bouton. Plus haut, il passe plus longtemps. Vaut pour tous tes boutons à minuterie, pas pour le Bouton du jeu.
+  @info.es El tiempo que pasa la corriente tras pulsar el botón. Más alto, pasa durante más tiempo. Vale para todos tus botones con temporizador, no para el botón del juego.
+  @info.pt O tempo em que a corrente passa depois que você aperta o botão. Mais alto, ela passa por mais tempo. Vale para todos os seus botões com temporizador, não para o botão do jogo.
+  @info.de So lange fließt der Strom, nachdem du den Knopf gedrückt hast. Höher fließt er länger. Gilt für alle deine Knöpfe mit Zeitschaltung, nicht für den Knopf des Spiels.
+  @range 1..300
+  @limits 0.5..3600
+  @step 1
+  @unit s

@@ -1,0 +1,62 @@
+This file talks to Stardex. The game doesn't use it.
+The name, the author and the settings of the mod are in nmsMCM_infos.txt.
+
+@format 1
+@page chantiers-express
+@icon building-community
+@summary Your settlements' buildings are built and upgraded faster.
+@summary.fr Les bâtiments de tes colonies se construisent et s’améliorent plus vite.
+@summary.es Los edificios de tus asentamientos se construyen y mejoran más rápido.
+@summary.pt Os prédios dos seus povoamentos são construídos e melhorados mais rápido.
+@summary.de Die Gebäude deiner Siedlungen werden schneller gebaut und ausgebaut.
+
+@text The mod only shortens the durations. Costs, production and debt stay as in the game.
+@text.fr Le mod raccourcit seulement les durées. Les coûts, la production et la dette restent ceux du jeu.
+@text.es El mod solo acorta los tiempos. Los costes, la producción y la deuda siguen como en el juego.
+@text.pt O mod só encurta os tempos. Custos, produção e dívida continuam como no jogo.
+@text.de Die Mod verkürzt nur die Dauer. Kosten, Produktion und Schulden bleiben wie im Spiel.
+
+@title Choose your speed
+@title.fr Choisis ta vitesse
+@title.es Elige tu velocidad
+@title.pt Escolha sua velocidade
+@title.de Wähle dein Tempo
+
+@simulator settlement-times
+
+@text For a construction, the duration seems to count for each stage of the site. Each building can also be set separately in Startuner.
+@text.fr Pour une construction, la durée semble compter pour chaque étape du chantier. Chaque bâtiment se règle aussi séparément dans Startuner.
+@text.es En una construcción, el tiempo parece contar para cada fase de la obra. Cada edificio también se ajusta por separado en Startuner.
+@text.pt Em uma construção, o tempo parece valer para cada etapa da obra. Cada prédio também pode ser ajustado separadamente no Startuner.
+@text.de Bei einem Bau scheint die Dauer für jede Bauphase zu gelten. In Startuner lässt sich auch jedes Gebäude einzeln einstellen.
+
+@open startuner
+  @label Set the speed in Startuner
+  @label.fr Régler la vitesse dans Startuner
+  @label.es Ajustar la velocidad en Startuner
+  @label.pt Ajustar a velocidade no Startuner
+  @label.de Tempo in Startuner einstellen
+
+@title Good to know
+@title.fr Bon à savoir
+@title.es Conviene saber
+@title.pt Bom saber
+@title.de Gut zu wissen
+
+@point A construction already started should get shorter too: the save seems to keep its start time, not its duration.
+@point.fr Un chantier déjà commencé devrait raccourcir lui aussi : la sauvegarde semble garder son heure de début, pas sa durée.
+@point.es Una obra ya empezada también debería acortarse: la partida parece guardar su hora de inicio, no su duración.
+@point.pt Uma obra já começada também deve encurtar: o jogo salvo parece guardar a hora de início, não a duração.
+@point.de Auch ein schon begonnener Bau sollte kürzer werden: Der Spielstand scheint die Startzeit zu speichern, nicht die Dauer.
+
+@point The effect in game has not been confirmed yet.
+@point.fr L’effet en jeu n’a pas encore été confirmé.
+@point.es El efecto en el juego aún no se ha confirmado.
+@point.pt O efeito no jogo ainda não foi confirmado.
+@point.de Die Wirkung im Spiel ist noch nicht bestätigt.
+
+@point The Accelerated Settlements mod also changes production, debt and population. Choose one or the other.
+@point.fr Le mod Accelerated Settlements change aussi la production, la dette et la population. Choisis l’un ou l’autre.
+@point.es El mod Accelerated Settlements también cambia la producción, la deuda y la población. Elige uno u otro.
+@point.pt O mod Accelerated Settlements também muda a produção, a dívida e a população. Escolha um ou outro.
+@point.de Die Mod Accelerated Settlements ändert auch Produktion, Schulden und Bevölkerung. Wähle eine von beiden.

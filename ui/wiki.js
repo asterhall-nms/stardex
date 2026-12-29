@@ -1,29 +1,11 @@
-// Le wiki. Une page = {id, groupe, titre, icone ou image, resume, mod (nom du mod, pour savoir s'il est installé), bientot (mod pas encore en ligne), blocs}.
-// Un bloc = [genre, contenu] : t texte, h titre, l liste, e étapes numérotées, a avertissement, montage, visite, chantiers, facture, pieces, outil.
-const GROUPES=['Nos mods','Nos outils','Le jeu'];
+// Le wiki. Une page = {id, groupe, titre, icone ou image, resume, bientot (mod pas encore en ligne), blocs}.
+// Un bloc = [genre, contenu] : t texte, h titre, l liste, e étapes numérotées, a avertissement, note, montage, visite, chantiers, facture, pieces, outil, lien.
+const GROUPES=['Nos mods','Autres mods','Nos outils','Le jeu'];
 const WIKI=[
-{id:'blocs-logiques',groupe:'Nos mods',titre:'Blocs Logiques',icone:'puzzle',image:'bloc-et',mod:'Logic Blocks',bientot:true,resume:'Des portes logiques et des capteurs qui tiennent dans un seul bloc.',blocs:[
- ['t','Le mod ajoute ses blocs au menu de construction, avec les pièces électriques. Un bloc a deux prises de côté, où passe le courant, et des prises de commande devant et derrière, qui décident s’il passe.'],
- ['montage',BLOCS],
- ['h','Tous les blocs'],
- ['pieces',[['bloc-et','Bloc ET','Le courant passe si A et B sont alimentées.','ok'],['bloc-nonou','Bloc NON-OU','Le courant passe si ni A ni B n’est alimentée.','ok'],['bloc-asansb','Bloc A SANS B','Le courant passe si A est alimentée et pas B.'],['bloc-et3','Bloc ET à 3 entrées','Les trois commandes doivent être alimentées. C est derrière.'],['bloc-et4','Bloc ET à 4 entrées','Les quatre commandes doivent être alimentées. C et D sont derrière.'],['bloc-nonou4','Bloc NON-OU à 4 entrées','Sert aussi pour 3 entrées : une prise non branchée ne compte pas.'],['bloc-presence','Capteur de présence','Le courant passe quand un joueur à pied est à moins de 15 mètres.'],['bloc-jour','Capteur de jour','Donne un faible courant le jour, à brancher sur une commande. Pour la nuit, passe par un Onduleur.'],['bloc-tempete','Capteur de tempête','Le courant passe pendant les tempêtes.'],['bloc-cligno','Clignotant','Passe puis coupe, une seconde sur deux.'],['bloc-minut','Bouton à minuterie','Un appui laisse passer le courant 30 secondes.']]],
- ['h','L’installer'],
- ['e',['Ferme le jeu.','Installe l’archive avec Vortex, ou copie son dossier dans GAMEDATA\\MODS. Une seule des deux méthodes.','Lance le jeu une fois, puis ferme-le : il ajoute le mod à sa liste.','Dans Startuner, ouvre le mod et choisis « Charger en premier ». Sans Startuner, lance le fichier « Charger en premier » fourni avec le mod.']],
- ['a','Garde le mod tant que tes bases utilisent ses blocs : sans lui, ils peuvent disparaître.'],
- ['h','Bon à savoir'],
- ['l',['Un bloc sans prises en jeu ? Le mod n’est pas lu en premier. Le jeu semble limiter le nombre de pièces qui peuvent s’accrocher, et un gros mod de construction comme Eucli-ea peut prendre toute la place.','Seuls la logique du Bloc ET et celle du Bloc NON-OU ont été confirmées en jeu. Les autres blocs, les symboles et les couleurs restent à essayer.']]]},
-{id:'chantiers-express',groupe:'Nos mods',titre:'Chantiers Express',icone:'building-community',mod:'Express Works',bientot:true,resume:'Les bâtiments de tes colonies se construisent et s’améliorent plus vite.',blocs:[
- ['t','Le mod raccourcit seulement les durées. Les coûts, la production et la dette restent ceux du jeu.'],
- ['h','Choisis ta vitesse'],['chantiers'],
- ['t','Pour une construction, la durée semble compter pour chaque étape du chantier. Chaque bâtiment se règle aussi séparément dans Startuner.'],
- ['outil','mod-settings','Régler la vitesse dans Startuner'],
- ['h','Bon à savoir'],
- ['l',['Un chantier déjà commencé devrait raccourcir lui aussi : la sauvegarde semble garder son heure de début, pas sa durée.','L’effet en jeu n’a pas encore été confirmé.','Le mod Accelerated Settlements change aussi la production, la dette et la population. Choisis l’un ou l’autre.']]]},
-{id:'no-mans-bill',groupe:'Nos mods',titre:'No Man’s Bill',icone:'bolt',mod:"No Man's Bill",resume:'Choisis ce que chaque objet de ta base consomme.',blocs:[
- ['t','Ce petit mod est offert avec Startuner. Compose une base et compare les quatre tarifs.'],
- ['facture'],
- ['outil','mod-settings','Changer le tarif dans Startuner'],
- ['a','Évite 0 : l’objet pourrait ne plus réagir aux interrupteurs.']]},
+// Nos mods : leur texte vient de leur propre fichier (voir fiches.js). noms : pour reconnaître une version installée qui n'en a pas encore.
+{id:'blocs-logiques',groupe:'Nos mods',fiche:true,noms:['Asterhall Circuits','Logic Blocks','Blocs Logiques'],bientot:true},
+{id:'chantiers-express',groupe:'Nos mods',fiche:true,noms:['Express Works','Chantiers Express'],bientot:true},
+{id:'no-mans-bill',groupe:'Nos mods',fiche:true,noms:["No Man's Bill"]},
 {id:'starwright',groupe:'Nos outils',titre:'Starwright',logo:'starwright',resume:'Modifier sa partie sans risque : objets, vaisseaux, équipements.',blocs:[
  ['t','Starwright ouvre ta dernière sauvegarde et la montre avec les images du jeu. Rien n’est écrit tant que tu n’enregistres pas.'],
  ['visite',[['v-construire',[13.9,1,18.3,4.2],'Vérifie ta partie','La plus récente s’ouvre toute seule. Ce menu permet d’en choisir une autre.'],['v-construire',[44.9,8.8,29.5,5.2],'Choisis un type de vaisseau','Ici, on part d’un chasseur.'],['v-construire',[68.6,16,29.6,84],'Assemble ses pièces','Fuselage, ailes, propulseur : chaque clic change l’aperçu.'],['v-construire',[18.9,69.4,48.3,11.9],'Dis où l’envoyer','Les pièces arrivent dans l’inventaire choisi. Tu assembles ensuite le vaisseau à une station spatiale.'],['v-equipement',[38.7,32.8,11.7,5.3],'Équipe-le en un clic','« Équiper au mieux » choisit les technologies, leurs modules et leur place.'],['v-equipement',[18.9,23,79.3,8.2],'Regarde avant d’accepter','L’aperçu dit ce qui change. « Appliquer » le garde, « Revenir » l’annule.']]],

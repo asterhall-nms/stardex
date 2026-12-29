@@ -1,0 +1,276 @@
+This file talks to Stardex. The game doesn't use it.
+The name, the author and the settings of the mod are in nmsMCM_infos.txt.
+
+@format 1
+@page blocs-logiques
+@icon puzzle
+@cover bloc-et.webp
+@summary Logic gates and sensors that fit in a single block.
+@summary.fr Des portes logiques et des capteurs qui tiennent dans un seul bloc.
+@summary.es Puertas lógicas y sensores que caben en un solo bloque.
+@summary.pt Portas lógicas e sensores que cabem em um só bloco.
+@summary.de Logikgatter und Sensoren, die in einen einzigen Block passen.
+
+@text The mod adds its blocks to the build menu, with the electrical parts. A block has two side sockets, where the power goes through. Logic gates also have control sockets, at the front and back, which decide whether it does. The sensors, the Blinker and the Timer button decide on their own.
+@text.fr Le mod ajoute ses blocs au menu de construction, avec les pièces électriques. Un bloc a deux prises de côté, où passe le courant. Les portes logiques ont aussi des prises de commande, devant et derrière, qui décident s’il passe. Les capteurs, le Clignotant et le Bouton à minuterie décident tout seuls.
+@text.es El mod añade sus bloques al menú de construcción, junto a las piezas eléctricas. Un bloque tiene dos tomas laterales, por donde pasa la corriente. Las puertas lógicas tienen además tomas de control, delante y detrás, que deciden si pasa. Los sensores, el Intermitente y el Botón con temporizador deciden solos.
+@text.pt O mod adiciona seus blocos ao menu de construção, junto às peças elétricas. Um bloco tem duas entradas laterais, por onde passa a energia. As portas lógicas também têm entradas de controle, na frente e atrás, que decidem se ela passa. Os sensores, o Pisca-pisca e o Botão com temporizador decidem sozinhos.
+@text.de Die Mod fügt ihre Blöcke im Baumenü bei den elektrischen Teilen ein. Ein Block hat zwei seitliche Anschlüsse, durch die der Strom fließt. Die Logikgatter haben zusätzlich vorn und hinten Steueranschlüsse, die entscheiden, ob er fließt. Die Sensoren, der Blinker und der Knopf mit Zeitschaltung entscheiden selbst.
+
+@circuits bloc-et bloc-et-3 bloc-et-4 bloc-non-ou bloc-non-ou-4 bloc-a-sans-b bloc-presence bloc-jour bloc-tempete bloc-clignotant bloc-minuterie bloc-porte bloc-generateur
+
+@title All the blocks
+@title.fr Tous les blocs
+@title.es Todos los bloques
+@title.pt Todos os blocos
+@title.de Alle Blöcke
+
+@block U_CG_ET
+  @name AND block
+  @name.fr Bloc ET
+  @name.es Bloque Y
+  @name.pt Bloco E
+  @name.de UND-Block
+  @info Power goes through if A and B are powered.
+  @info.fr Le courant passe si A et B sont alimentées.
+  @info.es La corriente pasa si A y B tienen corriente.
+  @info.pt A energia passa se A e B estiverem alimentadas.
+  @info.de Strom fließt, wenn A und B versorgt sind.
+  @image bloc-et.webp
+  @circuit bloc-et
+  @tested
+
+@block U_CG_NONOU
+  @name NOR block
+  @name.fr Bloc NON-OU
+  @name.es Bloque NO-O
+  @name.pt Bloco NÃO-OU
+  @name.de NICHT-ODER-Block
+  @info Power goes through if neither A nor B is powered.
+  @info.fr Le courant passe si ni A ni B n’est alimentée.
+  @info.es La corriente pasa si ni A ni B tienen corriente.
+  @info.pt A energia passa se nem A nem B estiverem alimentadas.
+  @info.de Strom fließt, wenn weder A noch B versorgt ist.
+  @image bloc-nonou.webp
+  @circuit bloc-non-ou
+  @tested
+
+@block U_CG_ASANSB
+  @name A WITHOUT B block
+  @name.fr Bloc A SANS B
+  @name.es Bloque A SIN B
+  @name.pt Bloco A SEM B
+  @name.de A-OHNE-B-Block
+  @info Power goes through if A is powered and B is not.
+  @info.fr Le courant passe si A est alimentée et pas B.
+  @info.es La corriente pasa si A tiene corriente y B no.
+  @info.pt A energia passa se A estiver alimentada e B não.
+  @info.de Strom fließt, wenn A versorgt ist und B nicht.
+  @image bloc-asansb.webp
+  @circuit bloc-a-sans-b
+
+@block U_CG_ET3
+  @name 3-input AND block
+  @name.fr Bloc ET à 3 entrées
+  @name.es Bloque Y de 3 entradas
+  @name.pt Bloco E de 3 entradas
+  @name.de UND-Block mit 3 Eingängen
+  @info All three controls must be powered. C is at the back.
+  @info.fr Les trois commandes doivent être alimentées. C est derrière.
+  @info.es Los tres controles deben tener corriente. C está detrás.
+  @info.pt Os três controles precisam estar alimentados. C fica atrás.
+  @info.de Alle drei Steuerungen müssen Strom haben. C ist hinten.
+  @image bloc-et3.webp
+  @circuit bloc-et-3
+
+@block U_CG_ET4
+  @name 4-input AND block
+  @name.fr Bloc ET à 4 entrées
+  @name.es Bloque Y de 4 entradas
+  @name.pt Bloco E de 4 entradas
+  @name.de UND-Block mit 4 Eingängen
+  @info All four controls must be powered. C and D are at the back.
+  @info.fr Les quatre commandes doivent être alimentées. C et D sont derrière.
+  @info.es Los cuatro controles deben tener corriente. C y D están detrás.
+  @info.pt Os quatro controles precisam estar alimentados. C e D ficam atrás.
+  @info.de Alle vier Steuerungen müssen Strom haben. C und D sind hinten.
+  @image bloc-et4.webp
+  @circuit bloc-et-4
+
+@block U_CG_NONOU4
+  @name 4-input NOR block
+  @name.fr Bloc NON-OU à 4 entrées
+  @name.es Bloque NO-O de 4 entradas
+  @name.pt Bloco NÃO-OU de 4 entradas
+  @name.de NICHT-ODER-Block mit 4 Eingängen
+  @info Also works for 3 inputs: an unconnected socket does not count.
+  @info.fr Sert aussi pour 3 entrées : une prise non branchée ne compte pas.
+  @info.es Sirve también para 3 entradas: una toma sin conectar no cuenta.
+  @info.pt Serve também para 3 entradas: uma entrada não ligada não conta.
+  @info.de Geht auch für 3 Eingänge: Ein nicht verbundener Anschluss zählt nicht.
+  @image bloc-nonou4.webp
+  @circuit bloc-non-ou-4
+
+@block U_CG_PRESENCE
+  @name Presence sensor
+  @name.fr Capteur de présence
+  @name.es Sensor de presencia
+  @name.pt Sensor de presença
+  @name.de Anwesenheitssensor
+  @info Power goes through when a player on foot is less than 15 metres away.
+  @info.fr Le courant passe quand un joueur à pied est à moins de 15 mètres.
+  @info.es La corriente pasa cuando un jugador a pie está a menos de 15 metros.
+  @info.pt A energia passa quando um jogador a pé está a menos de 15 metros.
+  @info.de Strom fließt, wenn ein Spieler zu Fuß näher als 15 Meter ist.
+  @image bloc-presence.webp
+  @circuit bloc-presence
+
+@block U_CG_JOUR
+  @name Daylight sensor
+  @name.fr Capteur de jour
+  @name.es Sensor de luz del día
+  @name.pt Sensor de luz do dia
+  @name.de Tageslichtsensor
+  @info Gives a weak current during the day, to plug into a control. For the night, go through a Power Inverter.
+  @info.fr Donne un faible courant le jour, à brancher sur une commande. Pour la nuit, passe par un Onduleur.
+  @info.es Da una corriente débil de día, para conectar a un control. Para la noche, pasa por un Inversor de Energía.
+  @info.pt Fornece uma energia fraca de dia, para ligar a um controle. Para a noite, passe por um Inversor de Energia.
+  @info.de Liefert tagsüber schwachen Strom für eine Steuerung. Für die Nacht schalte einen Energieumkehrer dazwischen.
+  @image bloc-jour.webp
+  @circuit bloc-jour
+
+@block U_CG_TEMPETE
+  @name Storm sensor
+  @name.fr Capteur de tempête
+  @name.es Sensor de tormenta
+  @name.pt Sensor de tempestade
+  @name.de Sturmsensor
+  @info Power goes through during storms.
+  @info.fr Le courant passe pendant les tempêtes.
+  @info.es La corriente pasa durante las tormentas.
+  @info.pt A energia passa durante as tempestades.
+  @info.de Strom fließt während eines Sturms.
+  @image bloc-tempete.webp
+  @circuit bloc-tempete
+
+@block U_CG_CLIGNO
+  @name Blinker
+  @name.fr Clignotant
+  @name.es Intermitente
+  @name.pt Pisca-pisca
+  @name.de Blinker
+  @info Passes then cuts, every other second.
+  @info.fr Passe puis coupe, une seconde sur deux.
+  @info.es Pasa y corta, un segundo sí y otro no.
+  @info.pt Passa e corta, um segundo sim, outro não.
+  @info.de Schaltet im Sekundentakt ein und aus.
+  @image bloc-cligno.webp
+  @circuit bloc-clignotant
+
+@block U_CG_MINUT
+  @name Timer button
+  @name.fr Bouton à minuterie
+  @name.es Botón con temporizador
+  @name.pt Botão com temporizador
+  @name.de Knopf mit Zeitschaltung
+  @info One press lets power through for 30 seconds.
+  @info.fr Un appui laisse passer le courant 30 secondes.
+  @info.es Una pulsación deja pasar la corriente 30 segundos.
+  @info.pt Um toque deixa a energia passar por 30 segundos.
+  @info.de Ein Druck lässt 30 Sekunden lang Strom durch.
+  @image bloc-minut.webp
+  @circuit bloc-minuterie
+
+@block U_CG_PORTE
+  @name Automatic door sensor
+  @name.fr Capteur de porte automatique
+  @name.es Sensor de puerta automática
+  @name.pt Sensor de porta automática
+  @name.de Sensor für automatische Tür
+  @info Power is cut when a player on foot is less than 3 metres away, on either side: the door opens. Place it near the ground, right against the door.
+  @info.fr Le courant se coupe quand un joueur à pied est à moins de 3 mètres, d’un côté ou de l’autre : la porte s’ouvre. À poser près du sol, tout contre la porte.
+  @info.es La corriente se corta cuando un jugador a pie está a menos de 3 metros, a cualquier lado: la puerta se abre. Colócalo cerca del suelo, pegado a la puerta.
+  @info.pt A energia é cortada quando um jogador a pé está a menos de 3 metros, de qualquer lado: a porta abre. Coloque-o perto do chão, bem junto à porta.
+  @info.de Der Strom wird unterbrochen, wenn ein Spieler zu Fuß auf einer der beiden Seiten näher als 3 Meter ist: Die Tür öffnet sich. Setze ihn in Bodennähe direkt an die Tür.
+  @image bloc-porte.webp
+  @circuit bloc-porte
+
+@block U_CG_GENE
+  @name Infinite generator
+  @name.fr Générateur infini
+  @name.es Generador infinito
+  @name.pt Gerador infinito
+  @name.de Unendlicher Generator
+  @info Powers the base all the time, with no fuel and no sunlight.
+  @info.fr Alimente la base en continu, sans carburant ni soleil.
+  @info.es Alimenta la base sin parar, sin combustible ni sol.
+  @info.pt Alimenta a base o tempo todo, sem combustível nem sol.
+  @info.de Versorgt die Basis dauerhaft, ohne Treibstoff und ohne Sonne.
+  @image bloc-gene.webp
+  @circuit bloc-generateur
+
+@title Installing it
+@title.fr L’installer
+@title.es Instalarlo
+@title.pt Como instalar
+@title.de Installieren
+
+@howto Close the game.
+@howto.fr Ferme le jeu.
+@howto.es Cierra el juego.
+@howto.pt Feche o jogo.
+@howto.de Schließe das Spiel.
+
+@howto Install the archive with Vortex, or copy its folder into GAMEDATA\MODS. Only one of the two methods.
+@howto.fr Installe l’archive avec Vortex, ou copie son dossier dans GAMEDATA\MODS. Une seule des deux méthodes.
+@howto.es Instala el archivo comprimido con Vortex, o copia su carpeta en GAMEDATA\MODS. Solo uno de los dos métodos.
+@howto.pt Instale o pacote com o Vortex ou copie a pasta dele para GAMEDATA\MODS. Só um dos dois métodos.
+@howto.de Installiere das Archiv mit Vortex oder kopiere seinen Ordner nach GAMEDATA\MODS. Nur eine der beiden Methoden.
+
+@howto Start the game once, then close it: it adds the mod to its list.
+@howto.fr Lance le jeu une fois, puis ferme-le : il ajoute le mod à sa liste.
+@howto.es Abre el juego una vez y ciérralo: añade el mod a su lista.
+@howto.pt Abra o jogo uma vez e feche: ele adiciona o mod à lista.
+@howto.de Starte das Spiel einmal und schließe es: Es nimmt die Mod in seine Liste auf.
+
+@howto In Startuner, open the mod and choose “Load first”. Without Startuner, run the “Load first” file, a separate download next to the mod.
+@howto.fr Dans Startuner, ouvre le mod et choisis « Charger en premier ». Sans Startuner, lance le fichier « Load first - Charger en premier », à télécharger à côté du mod.
+@howto.es En Startuner, abre el mod y elige «Cargar primero». Sin Startuner, ejecuta el archivo «Load first», que se descarga aparte, junto al mod.
+@howto.pt No Startuner, abra o mod e escolha “Carregar primeiro”. Sem o Startuner, execute o arquivo “Load first”, baixado à parte, junto com o mod.
+@howto.de Öffne in Startuner die Mod und wähle „Zuerst laden“. Ohne Startuner starte die Datei „Load first“, die es neben der Mod als eigenen Download gibt.
+
+@warning Keep the mod as long as your bases use its blocks: without it, they may disappear.
+@warning.fr Garde le mod tant que tes bases utilisent ses blocs : sans lui, ils peuvent disparaître.
+@warning.es Conserva el mod mientras tus bases usen sus bloques: sin él, pueden desaparecer.
+@warning.pt Mantenha o mod enquanto suas bases usarem os blocos: sem ele, eles podem sumir.
+@warning.de Behalte die Mod, solange deine Basen ihre Blöcke nutzen: Ohne sie können sie verschwinden.
+
+@title Good to know
+@title.fr Bon à savoir
+@title.es Conviene saber
+@title.pt Bom saber
+@title.de Gut zu wissen
+
+@point Formerly named “Blocs Logiques”. If you still have that folder, remove it before installing this mod: never keep both.
+@point.fr Anciennement « Blocs Logiques ». Si tu as encore ce dossier, retire-le avant d’installer ce mod : ne garde jamais les deux.
+@point.es Antes se llamaba «Blocs Logiques». Si aún tienes esa carpeta, quítala antes de instalar este mod: no conserves nunca las dos.
+@point.pt Antes se chamava “Blocs Logiques”. Se você ainda tem essa pasta, remova-a antes de instalar este mod: nunca mantenha as duas.
+@point.de Früher „Blocs Logiques“. Wenn du diesen Ordner noch hast, entferne ihn, bevor du diese Mod installierst: Behalte nie beide.
+
+@point A block without sockets in game? The mod is not read first. The game seems to limit the number of parts that can snap, and a big building mod such as Eucli-ea can take up all the room.
+@point.fr Un bloc sans prises en jeu ? Le mod n’est pas lu en premier. Le jeu semble limiter le nombre de pièces qui peuvent s’accrocher, et un gros mod de construction comme Eucli-ea peut prendre toute la place.
+@point.es ¿Un bloque sin tomas en el juego? El mod no se lee primero. El juego parece limitar el número de piezas que pueden engancharse, y un mod de construcción grande como Eucli-ea puede ocupar todo el sitio.
+@point.pt Um bloco sem entradas no jogo? O mod não está sendo lido primeiro. O jogo parece limitar o número de peças que podem se encaixar, e um mod de construção grande como o Eucli-ea pode ocupar todo o espaço.
+@point.de Ein Block ohne Anschlüsse im Spiel? Die Mod wird nicht zuerst gelesen. Das Spiel scheint die Zahl der Teile zu begrenzen, die einrasten können, und eine große Bau-Mod wie Eucli-ea kann den ganzen Platz belegen.
+
+@point Only the logic of the AND block and of the NOR block has been confirmed in game. The other blocks, the symbols and the colours still need testing.
+@point.fr Seuls la logique du Bloc ET et celle du Bloc NON-OU ont été confirmées en jeu. Les autres blocs, les symboles et les couleurs restent à essayer.
+@point.es Solo se ha confirmado en el juego la lógica del Bloque Y y la del Bloque NO-O. Faltan por probar los demás bloques, los símbolos y los colores.
+@point.pt Só a lógica do Bloco E e a do Bloco NÃO-OU foi confirmada no jogo. Os outros blocos, os símbolos e as cores ainda precisam ser testados.
+@point.de Im Spiel bestätigt ist nur die Logik des UND-Blocks und des NICHT-ODER-Blocks. Die anderen Blöcke, die Symbole und die Farben sind noch zu testen.
+
+@point The range of the sensors and the times can be changed in Startuner. A setting applies to all the blocks of the same type.
+@point.fr La portée des capteurs et les durées se règlent dans Startuner. Un réglage vaut pour tous les blocs du même type.
+@point.es El alcance de los sensores y las duraciones se ajustan en Startuner. Cada ajuste vale para todos los bloques del mismo tipo.
+@point.pt O alcance dos sensores e as durações são ajustados no Startuner. Cada ajuste vale para todos os blocos do mesmo tipo.
+@point.de Die Reichweite der Sensoren und die Zeiten stellst du in Startuner ein. Eine Einstellung gilt für alle Blöcke derselben Art.

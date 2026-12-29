@@ -22,27 +22,30 @@ const Lecteur=(()=>{
    <section class="carte"><h2>${$t`Le câblage`}</h2><ol class="fils"></ol></section>
    <section class="carte"><h2>${$t`Tous les cas`}</h2><table class="cas"></table></section></div></div>`;
   const q=s=>zone.querySelector(s),leg=vue.querySelector('.legende');q('.place').replaceWith(vue);
-  const depart=k=>Object.fromEntries(P(k).entrees.map(n=>[n,!DEFIS[k]&&creerPortes.genre(k,n)!=='BTN']));
+  const depart=k=>Object.fromEntries(P(k).entrees.map(n=>[n,!DEFIS[k]&&!creerPortes.impulsion(creerPortes.genre(k,n))]));
   let e={id,v:depart(id)},sorties=creerPortes.calculer(id,e.v).sorties,pas=null,joue=false,minuteur=0,attente=0,enCours=false,faits=[];
-  const nomE=n=>({SOL:$t`Panneau solaire`,PROX:$t`Proximité`,BAT:$t`Secteur`})[creerPortes.genre(e.id,n)]||n,etatE=(n,v)=>TX().etats[creerPortes.genre(e.id,n)][v?1:0];
+  const nomE=n=>({SOL:$t`Panneau solaire`,PROX:$t`Proximité`,BAT:$t`Secteur`})[creerPortes.genre(e.id,n)]||(/^(PRES|JOUR|TEMP|PAUTO)$/.test(creerPortes.genre(e.id,n))?TX().noms[creerPortes.genre(e.id,n)]:n),etatE=(n,v)=>TX().etats[creerPortes.genre(e.id,n)][v?1:0];
   const porte=i=>P(e.id).sorties[i][3]==='PORTE',nomS=i=>(porte(i)?$t`Porte`:$t`Lampe`)+(P(e.id).sorties.length>1?' '+(i+1):''),etatS=(i,v)=>TX().etats[P(e.id).sorties[i][3]][v?1:0];
   // Un cas : {v} règle les entrées, {p} appuie sur des Boutons à la suite, après {avant}, {} laisse tourner le montage.
   function cas(){const p=P(e.id),n=p.entrees;
    if(e.id==='code')return[{avant:'R',p:'ABC',t:$t`A, puis B, puis C : la porte s’ouvre, et reste ouverte.`},{avant:'RABC',p:'R',t:$t`Remise à zéro : la porte se referme et le code est à refaire.`},{avant:'R',p:'DABC',t:$t`D, puis le bon code : la porte reste fermée jusqu’à la remise à zéro.`},{avant:'R',p:'BAC',t:$t`Les bons boutons dans le désordre : la porte reste fermée.`}];
    if(p.memoire)return[{avant:'B',p:'A',t:$t`Un appui sur A : la lampe s’allume, et reste allumée.`},{avant:'A',p:'B',t:$t`Un appui sur B : la lampe s’éteint, et reste éteinte.`}];
+   if(e.id==='bloc-minuterie')return[{avant:'',p:'A',t:$t`Un appui : la lampe s’allume, puis s’éteint au bout de 30 secondes.`}];
+   if(e.id==='bloc-clignotant')return[{t:$t`Le bloc laisse passer le courant, le coupe, et ainsi de suite.`}];
+   if(!n.length&&!p.clignote)return[{t:$t`Le générateur alimente la lampe en continu.`}];
    if(p.clignote)return[{t:$t`L’Onduleur se coupe, se rallume, et ainsi de suite : la lampe clignote.`}];
    return Array.from({length:1<<n.length},(_,k)=>({v:Object.fromEntries(n.map((x,i)=>[x,!!(k>>(n.length-1-i)&1)]))}))}
-  const joues=()=>e.id==='secours'||e.id==='jour'?cas().reverse():cas(),nf=()=>MONTAGES[e.id][2].length,total=()=>1+nf()+joues().length;
+  const joues=()=>{const j=P(e.id).joues;return j?j.map(s=>({v:Object.fromEntries(P(e.id).entrees.map(n=>[n,s.includes(n)]))})):e.id==='secours'||P(e.id).entrees.includes('S')&&P(e.id).entrees.length===1?cas().reverse():cas()},nf=()=>MONTAGES[e.id][2].length,total=()=>1+nf()+joues().length;
   const dire=()=>{const z=q('.etat');z.setAttribute('aria-live',P(e.id).clignote?'off':'polite');z.textContent=sorties.map((v,i)=>`${nomS(i)} ${etatS(i,v)}`).join(', ')};
   const defi=()=>{const d=DEFIS[e.id];q('.defi').hidden=!d;if(d)q('.defi ul').innerHTML=d.map(([t],i)=>`<li class="${faits[i]?'fait':''}">${ic(faits[i]?'check':'player-play')}<span>${t}</span></li>`).join('')+(d.every((_,i)=>faits[i])?`<li class="bravo">${$t`Bravo, tu sais t’en servir.`}</li>`:'')};
   function maj(){const p=P(e.id),t=MONTAGES[e.id],b=base(e.id);
    for(const x of zone.querySelectorAll('.choix [data-k]'))x.setAttribute('aria-pressed',x.dataset.k===b);
    const c=q('.commandes');if(c.dataset.id!==e.id){c.dataset.id=e.id;c.innerHTML=p.entrees.map(n=>`<button class="btn" data-n="${n}"></button>`).join('')}
-   for(const x of c.children){const n=x.dataset.n,btn=creerPortes.genre(e.id,n)==='BTN';x.textContent=btn?n==='R'?$t`Remise à zéro`:$t`Appuyer sur ${n}`:nomE(n)+DEUX()+etatE(n,e.v[n]);x.setAttribute('aria-pressed',!!e.v[n])}
+   for(const x of c.children){const n=x.dataset.n,btn=creerPortes.impulsion(creerPortes.genre(e.id,n));x.textContent=e.id==='bloc-minuterie'?$t`Appuyer`:btn?n==='R'?$t`Remise à zéro`:$t`Appuyer sur ${n}`:nomE(n)+DEUX()+etatE(n,e.v[n]);x.setAttribute('aria-pressed',!!e.v[n])}
    q('.intitule').textContent=t[0];q('.effet').textContent=MONTAGES[b][1];q('.versions').hidden=!MONTAGES[b+'-isole'];for(const x of q('.versions').children)x.setAttribute('aria-pressed',b+x.dataset.v===e.id);
    q('.quand').textContent=t[3]||'';q('.fils').innerHTML=t[2].map(x=>`<li>${x}</li>`).join('');
    const s=SOURCES[e.id];q('.essai').innerHTML=(ESSAYES.includes(e.id)?`<span class="tag ok">${$t`Essayé en jeu`}</span> ${e.id.startsWith('bloc-')?$t`La logique fonctionne.`:$t`Il fonctionne.`}`:`<span class="tag">${$t`Pas encore essayé en jeu`}</span> ${$t`Câblage vérifié par simulation.`}`)+(s?` <a href="${s[0]}" target="_blank" rel="noopener">${s[1]}</a>.`:'');
-   dire();defi();const l=cas();
+   dire();defi();const l=cas();q('.cas').classList.toggle('serre',p.entrees.length>2);
    q('.cas').innerHTML=l[0].v?`<thead><tr>${p.entrees.map(n=>`<th>${nomE(n)}</th>`).join('')}${p.sorties.map((_,i)=>`<th>${nomS(i)}</th>`).join('')}</tr></thead><tbody>${l.map(({v},k)=>{const o=creerPortes.calculer(e.id,v).sorties;return`<tr data-c="${k}" class="${p.entrees.every(n=>v[n]===!!e.v[n])?'ici':''}">${p.entrees.map(n=>`<td>${etatE(n,v[n])}</td>`).join('')}${o.map((x,i)=>`<td class="${x!==porte(i)?'oui':''}">${i===o.length-1?`<button data-c="${k}">${etatS(i,x)}</button>`:etatS(i,x)}</td>`).join('')}</tr>`}).join('')}</tbody>`:`<tbody>${l.map((c,k)=>`<tr data-c="${k}"><td class="long"><button data-c="${k}">${c.t}</button></td></tr>`).join('')}</tbody>`}
   function legende(k){const n=nf();if(!k)return $t`Pose les pièces du montage.`;if(k<=n)return MONTAGES[e.id][2][k-1];
    const c=joues()[k-n-1];if(c.t)return c.t;const o=creerPortes.calculer(e.id,c.v).sorties;return P(e.id).entrees.map(x=>`${nomE(x)} ${etatE(x,c.v[x])}`).join(", ")+DEUX()+o.map((v,i)=>`${nomS(i).toLowerCase()} ${etatS(i,v)}`).join(', ')+'.'}
@@ -51,7 +54,7 @@ const Lecteur=(()=>{
    q('[data-a=lire]').textContent=joue?$t`Pause`:pas===null?$t`Voir le montage pas à pas`:pas===n-1?$t`Rejouer`:$t`Continuer`;leg.hidden=pas===null;if(pas!==null)leg.textContent=legende(pas);
    [...q('.fils').children].forEach((l,i)=>l.className=pas===i+1?'ici':'')}
   function aller(k){if(!v3)return;enCours=true;clearTimeout(minuteur);clearTimeout(attente);pas=Math.max(0,Math.min(total()-1,k));const n=nf();let d=0;
-   if(pas<=n)d=v3.poser(pas);else{const c=joues()[pas-n-1];v3.poser(null);jouer(c);d=c.p?1+c.p.length:P(e.id).clignote?5:0}
+   if(pas<=n)d=v3.poser(pas);else{const c=joues()[pas-n-1];v3.poser(null);jouer(c);d=c.p?1+c.p.length+(e.id==='bloc-minuterie'?4:0):P(e.id).clignote?5:0}
    maj();enCours=false;if(pas===total()-1)joue=false;barre();if(joue)minuteur=setTimeout(()=>aller(pas+1),Math.max(d*1000+900,1400+legende(pas).length*42))}
   function libre(){clearTimeout(minuteur);clearTimeout(attente);const pose=pas!==null&&pas<=nf();pas=null;joue=false;if(pose&&v3)v3.poser(null)}
   function valider(){DEFIS[e.id]?.forEach(([,f],i)=>{if(f(e.v,faits))faits[i]=true})}
@@ -59,7 +62,7 @@ const Lecteur=(()=>{
   const moi={
    // Prévenu par la vue 3D à chaque changement d'état.
    change(s){if(s.id!==e.id)return;const o=s.sorties.join()!==sorties.join(),c=Object.keys(s.entrees).some(n=>s.entrees[n]!==!!e.v[n]);sorties=s.sorties;e.v={...s.entrees};if(enCours)return;if(s.lecon!==null){dire();return}
-    if(pas!==null&&(pas<=nf()||c&&!P(e.id).memoire)){pas=null;joue=false;clearTimeout(minuteur);barre()}if(c){if(pas===null)valider();maj()}else if(o)dire()},
+    if(pas!==null&&(pas<=nf()||c&&!P(e.id).memoire&&e.id!=='bloc-minuterie')){pas=null;joue=false;clearTimeout(minuteur);barre()}if(c){if(pas===null)valider();maj()}else if(o)dire()},
    pret(){vue.querySelector('.attente')?.remove();enCours=true;v3.montrer(e.id,e.v);enCours=false;maj();barre()},
    arreter(){clearTimeout(minuteur);clearTimeout(attente)}};
   zone.onclick=ev=>{const b=ev.target.closest('button'),r=ev.target.closest('tr[data-c]');
