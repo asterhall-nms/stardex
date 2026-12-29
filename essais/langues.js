@@ -9,6 +9,8 @@ let ko=0;const ok=(n,v,d='')=>{if(!v)ko++;console.log((v?'ok ':'KO ')+n+(v?'':' 
  try{
   const p=await (await nav.newContext({locale:'fr-FR',viewport:{width:1440,height:960}})).newPage();p.on('pageerror',e=>erreurs.push(e.message));
   await p.route('**/langue.js',async r=>{const a=await r.fetch();await r.fulfill({response:a,body:(await a.text()).replace(/const LANGUES=\{.*?\};/,"const LANGUES={fr:'Français',en:'English'};")})});await p.route('**/langues/en.json',r=>r.fulfill({contentType:'application/json',body:fausse}));
+  // Les fiches des mods apportent leurs propres traductions : on entoure aussi leur texte anglais.
+  await p.route('**/fiches/*/*.txt',async r=>{const a=await r.fetch();await r.fulfill({response:a,body:(await a.text()).replace(/^(\s*@(?:mod|about|summary|title|text|point|howto|warning|name|info|label)) (.+)$/gm,'$1 ⟦$2⟧')})});
   const pret=()=>p.waitForSelector('#nav a'),va=async h=>{await p.evaluate(h=>location.hash=h,h);await pause(120)};
   await p.goto(url);await pret();ok('suit la langue du PC',await p.evaluate(()=>langue)==='fr');
   await va('reglages');await p.selectOption('#choixLangue','en');await p.waitForFunction(()=>document.documentElement.lang==='en');await pret();ok('langue changée, même page',/reglages$/.test(p.url()),p.url());ok('langue gardée',fs.readFileSync(path.join(T,'reglages','langue.txt'),'utf8')==='en');

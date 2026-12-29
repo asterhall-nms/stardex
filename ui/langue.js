@@ -22,6 +22,6 @@ function textesDonnees(f){
  for(const d of Object.values(DEFIS))for(const x of d)x[0]=f(x[0]);
  const T=creerPortes.TEXTES;for(const k of['commande','remise','secteur','reserve'])T[k]=f(T[k]);for(const k in T.noms)T.noms[k]=f(T.noms[k]);for(const e of Object.values(T.etats))une(e);
  T.roles={};for(const[k,p]of Object.entries(creerPortes.PORTES))if(p.roles)T.roles[k]=p.roles.map(x=>f(x));
- for(const w of WIKI){w.nomFr=w.titre;w.titre=f(w.titre);w.resume=f(w.resume);
-  for(const b of w.blocs)if('tha'.includes(b[0]))b[1]=f(b[1]);else if('le'.includes(b[0]))liste(b[1]);else if(b[0]==='pieces')for(const p of b[1]){p[1]=f(p[1]);p[2]=f(p[2])}else if(b[0]==='visite')for(const v of b[1]){v[2]=f(v[2]);v[3]=f(v[3])}else if(b[0]==='outil'||b[0]==='lien')b[2]=f(b[2])}
+ for(const w of WIKI){if(w.fiche||w.ajoute)continue;w.titre=f(w.titre);w.resume=f(w.resume);
+  for(const b of w.blocs)if('tha'.includes(b[0]))b[1]=f(b[1]);else if('le'.includes(b[0]))liste(b[1]);else if(b[0]==='visite')for(const v of b[1]){v[2]=f(v[2]);v[3]=f(v[3])}else if(b[0]==='outil'||b[0]==='lien')b[2]=f(b[2])}
 }

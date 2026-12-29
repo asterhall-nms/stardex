@@ -55,7 +55,7 @@
     clignotant: { clignote: true, entrees: [], bat: -.35, inter: {}, comp: [['ON', .05, -.35, 'P', 'O', 'O']], lampe: [1.25, -.35], noeuds: { S: [.75, -.35, 'O'] },
       fils: [['P', 'P', '1<'], ['O', '1>', 'S'], ['O', 'S', [.75, .45], [.05, .45], '1^'], ['O', 'S', 'L']] },
   };
-  // Blocs du mod Blocs Logiques : '1^' est la commande A (devant), '1v' la commande B (derrière).
+  // Blocs du mod Asterhall Circuits : '1^' est la commande A (devant), '1v' la commande B (derrière).
   const bloc = g => ({ entrees: ['A', 'B'], bat: 0, inter: { A: [-.4, .85], B: [-.4, -.85] }, comp: [[g, .45, 0, 'P', 'O', ['A', 'B']]], lampe: [1.4, 0], noeuds: { J: [-1.1, 0, 'P'] },
     fils: [['P', 'P', 'J'], ['P', 'J', '1<'], ['P', 'J', [-1.1, .85], 'A<'], ['P', 'J', [-1.1, -.85], 'B<'], ['A', 'A>', [.45, .85], '1^'], ['B', 'B>', [.45, -.85], '1v'], ['O', '1>', 'L']] });
   PORTES['bloc-et'] = bloc('ET'); PORTES['bloc-non-ou'] = bloc('NO'); PORTES['bloc-a-sans-b'] = bloc('AB');

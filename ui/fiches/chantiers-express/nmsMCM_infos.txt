@@ -1,0 +1,170 @@
+This file talks to NMS Mod Config Menu. The game doesn't use it.
+
+@mod Express Works
+@mod.fr Chantiers Express
+@author Clément Gagnot
+@step 10
+@about Settlement buildings go up and upgrade faster. Costs, production and debt stay as in the game. Out of the box, a hundred times faster.
+@about.fr Les bâtiments des colonies se construisent et s'améliorent plus vite. Les coûts, la production et la dette restent ceux du jeu. Au départ, cent fois plus vite.
+
+@section Upgrades
+  @section.fr Améliorations
+@setting BuildingUpgradeTimeInSeconds
+  @label Upgrade time
+  @label.fr Durée d'une amélioration
+  @info Wait when a finished building moves up a class. The game takes 13 hours (46800 s).
+  @info.fr Attente quand un bâtiment terminé passe à la classe supérieure. Le jeu demande 13 heures (46800 s).
+  @vanilla 46800
+  @range 10..46800
+  @limits 1..604800
+  @step 60
+  @unit s
+
+@section Construction
+  @section.fr Construction
+@setting Settlement_LandingZone
+  @label Landing pad
+  @label.fr Plateforme d'atterrissage
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 3600
+  @range 1..3600
+  @limits 1..604800
+  @unit s
+@setting Settlement_Bar
+  @label Bar
+  @label.fr Bar
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 3600
+  @range 1..3600
+  @limits 1..604800
+  @unit s
+@setting Settlement_Tower
+  @label Tower
+  @label.fr Tour
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 3600
+  @range 1..3600
+  @limits 1..604800
+  @unit s
+@setting Settlement_Market
+  @label Market
+  @label.fr Marché
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 7200
+  @range 1..7200
+  @limits 1..604800
+  @unit s
+@setting Settlement_Small
+  @label Small house
+  @label.fr Petite habitation
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 1200
+  @range 1..1200
+  @limits 1..604800
+  @unit s
+@setting Settlement_SmallIndustrial
+  @label Small industrial building
+  @label.fr Petit bâtiment industriel
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 1200
+  @range 1..1200
+  @limits 1..604800
+  @unit s
+@setting Settlement_Medium
+  @label Medium house
+  @label.fr Habitation moyenne
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 2800
+  @range 1..2800
+  @limits 1..604800
+  @unit s
+@setting Settlement_Large
+  @label Large house
+  @label.fr Grande habitation
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 7200
+  @range 1..7200
+  @limits 1..604800
+  @unit s
+@setting Settlement_SheriffsOffice
+  @label Overseer's office
+  @label.fr Bureau de l'intendant
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 90
+  @range 1..90
+  @limits 1..604800
+  @unit s
+@setting Settlement_Double
+  @label Double building
+  @label.fr Bâtiment double
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 3600
+  @range 1..3600
+  @limits 1..604800
+  @unit s
+@setting Settlement_Farm
+  @label Farm
+  @label.fr Ferme
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 5600
+  @range 1..5600
+  @limits 1..604800
+  @unit s
+@setting Settlement_Factory
+  @label Factory
+  @label.fr Usine
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 5600
+  @range 1..5600
+  @limits 1..604800
+  @unit s
+@setting Settlement_FishPond
+  @label Fish pond
+  @label.fr Étang à poissons
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 1200
+  @range 1..1200
+  @limits 1..604800
+  @unit s
+@setting Settlement_Builders_RoboArm
+  @label Robotic arm (Autophage)
+  @label.fr Bras robotique (Autophages)
+  @info Wait for each stage of construction. Lower is faster.
+  @info.fr Attente à chaque étape du chantier. Plus c'est bas, plus c'est rapide.
+  @vanilla 3600
+  @range 1..3600
+  @limits 1..604800
+  @unit s
+
+@preset Almost instant = x0.01
+  @preset.fr Presque immédiat
+  @info A hundred times faster: about a minute at most per stage, 8 minutes per upgrade. The starting point.
+  @info.fr Cent fois plus vite : environ une minute au plus par étape, 8 minutes par amélioration. Réglage de départ.
+
+@preset Express = x0.1
+  @preset.fr Express
+  @info Ten times faster: 12 minutes at most per stage, 1 h 18 per upgrade.
+  @info.fr Dix fois plus vite : 12 minutes au plus par étape, 1 h 18 par amélioration.
+
+@preset Half time = x0.5
+  @preset.fr Mi-temps
+  @info Half the wait of the game.
+  @info.fr Moitié moins d'attente que dans le jeu.
+
+@preset Game speed = vanilla
+  @preset.fr Rythme du jeu
+  @info The game's own times.
+  @info.fr Les durées du jeu.

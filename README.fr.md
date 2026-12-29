@@ -15,7 +15,7 @@ Comprends en essayant : actionne les interrupteurs, regarde passer le courant, e
 ## Ce qu'il fait
 
 - **Il montre les circuits en 3D.** Toutes les portes logiques et huit montages astucieux (capteur de jour, porte à code, sas, bouton à mémoire…), avec les vraies pièces du jeu. Actionne-les toi-même, ou regarde le montage se faire étape par étape.
-- **Il explique nos mods et nos outils** avec des pages à manipuler : Blocs Logiques, Chantiers Express, No Man's Bill, Starwright et Startuner.
+- **Il explique nos mods et nos outils** avec des pages à manipuler : Asterhall Circuits, Chantiers Express, No Man's Bill, Starwright et Startuner.
 - **Il retrouve tout depuis une seule recherche.** Ctrl K, n'importe où.
 - **Il marche seul, et mieux avec les autres.** Il ouvre [Starwright](https://github.com/clement669/nms-save-editor) et [Startuner](https://github.com/clement669/nms-mod-config-menu), les réunit dans son panneau *Asterhall* (le nom de la suite), et met en premier les mods que tu as installés.
 - **Il parle ta langue** : français, anglais, espagnol, portugais ou allemand. Il suit Windows, et tu peux en changer dans les réglages.

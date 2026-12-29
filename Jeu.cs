@@ -30,6 +30,31 @@ static partial class Jeu
         return "";
     }
 
+    /// <summary>La fiche d'un mod : son nmsMCM_wiki.txt, et les lignes de nmsMCM_infos.txt qui le nomment et le résument.</summary>
+    public sealed record Fiche(Mod Mod, string Wiki, string Infos);
+    public static List<Fiche> Fiches(string? dossier)
+    {
+        var l = new List<Fiche>(); if ((dossier ?? Trouver()) is not { } jeu) return l;
+        foreach (var m in Mods(jeu))
+        {
+            string d = Path.Combine(jeu, "GAMEDATA", "MODS", m.Dossier);
+            if (Lire(Path.Combine(d, "nmsMCM_wiki.txt"), 1 << 18) is { } wiki) l.Add(new(m, wiki, string.Join('\n', (Lire(Path.Combine(d, "nmsMCM_infos.txt"), 1 << 20) ?? "").Split('\n').Where(x => Resume().IsMatch(x)))));
+        }
+        return l;
+    }
+    static string? Lire(string f, int max)
+    {
+        try { return new FileInfo(f) is { Exists: true } i && i.Length <= max ? File.ReadAllText(f) : null; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+    }
+    /// <summary>Une image du dossier « wiki » d'un mod installé : webp ou png, 1 Mo au plus. Rien d'autre ne peut être demandé.</summary>
+    public static byte[]? Image(string? dossier, string mod, string nom)
+    {
+        if (!NomImage().IsMatch(nom) || (dossier ?? Trouver()) is not { } jeu || !Mods(jeu).Any(m => m.Dossier == mod)) return null;
+        try { var f = new FileInfo(Path.Combine(jeu, "GAMEDATA", "MODS", mod, "wiki", nom)); return f.Exists && f.Length <= 1 << 20 ? File.ReadAllBytes(f.FullName) : null; }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException) { return null; }
+    }
+
     /// <summary>Le dossier du jeu, dans l'une des bibliothèques Steam.</summary>
     static string? Trouver()
     {
@@ -45,5 +70,7 @@ static partial class Jeu
     }
 
     [GeneratedRegex("<Property name=\"Data\" value=\"GcModSettingsInfo\".*?<Property name=\"Name\" value=\"([^\"]*)\".*?<Property name=\"Enabled\" value=\"(\\w+)\"", RegexOptions.Singleline)] private static partial Regex Reglage();
+    [GeneratedRegex(@"^\s*@(mod|about)(\.[a-z]{2})?\s", RegexOptions.IgnoreCase)] private static partial Regex Resume();
+    [GeneratedRegex(@"^[A-Za-z0-9_-]{1,60}\.(webp|png)\z")] private static partial Regex NomImage();
     [GeneratedRegex("\"path\"\\s+\"([^\"]+)\"")] private static partial Regex Bibliotheque();
 }
