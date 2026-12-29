@@ -431,7 +431,6 @@
  "La lampe s’allume une seconde, s’éteint une seconde, et recommence.": "Die Lampe ist eine Sekunde an, eine Sekunde aus, immer wieder.",
  "Un seul bloc suffit, sans boucle à câbler.": "Ein einziger Block genügt, ganz ohne Schleife.",
  "Un appui allume la lampe pendant 30 secondes.": "Ein Druck schaltet die Lampe für 30 Sekunden an.",
- "Ici, l’attente est raccourcie : la lampe s’éteint au bout de 4 secondes.": "Hier ist die Wartezeit verkürzt: Die Lampe geht nach 4 Sekunden aus.",
  "Allume seulement A et B : la lampe reste éteinte.": "Schalte nur A und B an: Die Lampe bleibt aus.",
  "Allume aussi C : la lampe s’allume.": "Schalte auch C an: Die Lampe geht an.",
  "Allume A, B et C : la lampe reste éteinte.": "Schalte A, B und C an: Die Lampe bleibt aus.",
@@ -447,5 +446,16 @@
  "Bloc d’essai. Pose-en deux l’un sur l’autre, le second tourné d’un demi-tour : le courant devrait passer si une seule des deux commandes est alimentée.": "Testblock. Setze zwei aufeinander, den zweiten um eine halbe Drehung gedreht: Der Strom sollte fließen, wenn nur eine der beiden Steuerungen versorgt ist.",
  "Capteur de créatures (essai)": "Kreaturensensor (Test)",
  "Bloc d’essai. Le courant devrait passer quand une créature est proche.": "Testblock. Der Strom sollte fließen, wenn eine Kreatur in der Nähe ist.",
- "Les deux blocs d’essai pourront disparaître d’une prochaine version : évite de bâtir dessus.": "Die beiden Testblöcke können in einer künftigen Version wegfallen: Verlass dich nicht auf sie."
+ "Les deux blocs d’essai pourront disparaître d’une prochaine version : évite de bâtir dessus.": "Die beiden Testblöcke können in einer künftigen Version wegfallen: Verlass dich nicht auf sie.",
+ "Le générateur alimente la lampe en continu.": "Der Generator versorgt die Lampe dauerhaft.",
+ "Il remplace un interrupteur : place-le sur le trajet du courant, ou relie-le à une commande. La distance se règle dans Startuner.": "Er ersetzt einen Schalter: Setze ihn in den Stromweg oder verbinde ihn mit einer Steuerung. Die Entfernung stellst du in Startuner ein.",
+ "Ici, l’attente est raccourcie : la lampe s’éteint au bout de 4 secondes. La durée se règle dans Startuner.": "Hier ist die Wartezeit verkürzt: Die Lampe geht nach 4 Sekunden aus. Die Dauer stellst du in Startuner ein.",
+ "Capteur de porte automatique": "Sensor für automatische Tür",
+ "La porte s’ouvre quand un joueur à pied est à moins de 2 mètres, puis se referme.": "Die Tür öffnet sich, wenn ein Spieler zu Fuß weniger als 2 Meter entfernt ist, und schließt sich dann wieder.",
+ "Relie l’autre prise de côté à la porte.": "Verbinde den anderen seitlichen Anschluss mit der Tür.",
+ "Une porte électrique est fermée quand elle reçoit du courant : le capteur le coupe donc à ton approche. Pose-le près du sol, tout contre la porte. La distance se règle dans Startuner.": "Eine elektrische Tür ist geschlossen, wenn sie Strom bekommt: Der Sensor unterbricht ihn deshalb, wenn du dich näherst. Setze ihn in Bodennähe direkt an die Tür. Die Entfernung stellst du in Startuner ein.",
+ "Générateur infini": "Unendlicher Generator",
+ "Il alimente la base en continu, sans carburant ni soleil.": "Er versorgt die Basis dauerhaft, ohne Treibstoff und ohne Sonne.",
+ "Relie le générateur à la lampe, ou au reste de ta base.": "Verbinde den Generator mit der Lampe oder mit dem Rest deiner Basis.",
+ "Il remplace le secteur : aucune batterie ni aucun autre générateur n’est nécessaire.": "Er ersetzt das Netz: Du brauchst weder eine Batterie noch einen anderen Generator."
 }

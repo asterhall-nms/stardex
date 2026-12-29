@@ -431,7 +431,6 @@
  "La lampe s’allume une seconde, s’éteint une seconde, et recommence.": "The lamp is on for a second, off for a second, over and over.",
  "Un seul bloc suffit, sans boucle à câbler.": "A single block is enough, with no loop to wire.",
  "Un appui allume la lampe pendant 30 secondes.": "One press turns the lamp on for 30 seconds.",
- "Ici, l’attente est raccourcie : la lampe s’éteint au bout de 4 secondes.": "The wait is shortened here: the lamp goes off after 4 seconds.",
  "Allume seulement A et B : la lampe reste éteinte.": "Turn on only A and B: the lamp stays off.",
  "Allume aussi C : la lampe s’allume.": "Turn on C too: the lamp lights up.",
  "Allume A, B et C : la lampe reste éteinte.": "Turn on A, B and C: the lamp stays off.",
@@ -447,5 +446,16 @@
  "Bloc d’essai. Pose-en deux l’un sur l’autre, le second tourné d’un demi-tour : le courant devrait passer si une seule des deux commandes est alimentée.": "Trial block. Stack two of them, the second one turned half-way round: power should go through if only one of the two controls is powered.",
  "Capteur de créatures (essai)": "Creature sensor (trial)",
  "Bloc d’essai. Le courant devrait passer quand une créature est proche.": "Trial block. Power should go through when a creature is nearby.",
- "Les deux blocs d’essai pourront disparaître d’une prochaine version : évite de bâtir dessus.": "The two trial blocks may be removed in a future version: avoid relying on them."
+ "Les deux blocs d’essai pourront disparaître d’une prochaine version : évite de bâtir dessus.": "The two trial blocks may be removed in a future version: avoid relying on them.",
+ "Le générateur alimente la lampe en continu.": "The generator powers the lamp all the time.",
+ "Il remplace un interrupteur : place-le sur le trajet du courant, ou relie-le à une commande. La distance se règle dans Startuner.": "It replaces a switch: put it in the path of the power, or connect it to a control. You can change the distance in Startuner.",
+ "Ici, l’attente est raccourcie : la lampe s’éteint au bout de 4 secondes. La durée se règle dans Startuner.": "The wait is shortened here: the lamp goes off after 4 seconds. You can change the time in Startuner.",
+ "Capteur de porte automatique": "Automatic door sensor",
+ "La porte s’ouvre quand un joueur à pied est à moins de 2 mètres, puis se referme.": "The door opens when a player on foot is within 2 metres, then closes again.",
+ "Relie l’autre prise de côté à la porte.": "Connect the other side socket to the door.",
+ "Une porte électrique est fermée quand elle reçoit du courant : le capteur le coupe donc à ton approche. Pose-le près du sol, tout contre la porte. La distance se règle dans Startuner.": "An electric door is closed when it gets power, so the sensor cuts it as you approach. Place it near the ground, right against the door. You can change the distance in Startuner.",
+ "Générateur infini": "Infinite generator",
+ "Il alimente la base en continu, sans carburant ni soleil.": "It powers the base all the time, with no fuel and no sunlight.",
+ "Relie le générateur à la lampe, ou au reste de ta base.": "Connect the generator to the lamp, or to the rest of your base.",
+ "Il remplace le secteur : aucune batterie ni aucun autre générateur n’est nécessaire.": "It replaces the mains: you need no battery and no other generator."
 }

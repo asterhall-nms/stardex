@@ -70,6 +70,8 @@
   // Les capteurs et le Bouton à minuterie s'actionnent comme un interrupteur ; le Clignotant change d'état tout seul, chaque seconde.
   const seul = (n, g) => ({ entrees: [n], bat: 0, inter: { [n]: [0, 0, 'P', 'O', g] }, comp: [], lampe: [1.1, 0], noeuds: {}, fils: [['P', 'P', n + '<'], ['O', n + '>', 'L']] });
   PORTES['bloc-presence'] = seul('A', 'PRES'); PORTES['bloc-tempete'] = seul('T', 'TEMP'); PORTES['bloc-minuterie'] = seul('A', 'MINUT');
+  // Version 3. Le Capteur de porte automatique coupe le courant quand quelqu'un est là ; le Générateur infini remplace le secteur.
+  PORTES['bloc-porte'] = { ...seul('A', 'PAUTO'), sorties: [['O', 1, -.1, 'PORTE']] }; PORTES['bloc-generateur'] = { source: 'GENE', entrees: [], bat: 0, batx: -.9, inter: {}, comp: [], lampe: [.6, 0], noeuds: {}, fils: [['P', 'P', 'L']], sorties: [['P', .6, 0, 'LV']] };
   PORTES['bloc-jour'] = { ...PORTES.jour, sources: { S: [-.65, .65, 'JOUR'] } };
   PORTES['bloc-clignotant'] = { clignote: true, rythme: 1, entrees: [], bat: 0, inter: {}, comp: [['CLIGN', 0, 0, 'P', 'O']], lampe: [1.1, 0], noeuds: {}, fils: [['P', 'P', '1<'], ['O', '1>', 'L']] };
   PORTES['va-et-vient'] = PORTES['ou-exclusif'];
@@ -86,19 +88,20 @@
     jour: { P: 1, S: 2, O: 3 }, presence: { P: 1, S: 2, X: 3, O: 4 }, memoire: { P: 1, B: 2, M: 3, O: 4 }, secours: { P: 1, R: 2, O: 3 }, code: { P: 1, Z: 2, M: 3, Q: 4, T: 4, U: 4, E: 5, X: 6, O: 7 }, sas: { P: 1, A: 2, O: 3 }, clignotant: { P: 1, O: 2 } };
   ETAPES['bloc-et'] = ETAPES['bloc-non-ou'] = ETAPES['bloc-a-sans-b'] = { P: 1, A: 2, B: 3, O: 4 };
   ETAPES['bloc-et-3'] = ETAPES['bloc-et-4'] = ETAPES['bloc-non-ou-4'] = { P: 1, A: 2, B: 2, C: 3, D: 3, O: 4 };
-  ETAPES['bloc-presence'] = ETAPES['bloc-tempete'] = ETAPES['bloc-minuterie'] = ETAPES['bloc-clignotant'] = { P: 1, O: 2 }; ETAPES['bloc-jour'] = ETAPES.jour;
+  ETAPES['bloc-presence'] = ETAPES['bloc-tempete'] = ETAPES['bloc-minuterie'] = ETAPES['bloc-clignotant'] = ETAPES['bloc-porte'] = ETAPES['bloc-generateur'] = { P: 1, O: 2 }; ETAPES['bloc-jour'] = ETAPES.jour;
   ETAPES['va-et-vient'] = ETAPES['ou-exclusif'];
   const ALIMENTE = 0x2a9bff, COUPE = 0xd8284a; // comme les câbles du jeu
   // noms : étiquette de chaque genre de pièce. etats : [au repos, actif]. Une porte est « active » quand elle reçoit du courant.
-  const TEXTES = { commande: 'commande', remise: 'Remise à zéro', secteur: 'Secteur', reserve: 'Réserve', noms: { ET: 'Bloc ET', NO: 'Bloc NON-OU', AB: 'Bloc A SANS B', ET3: 'Bloc ET à 3 entrées', ET4: 'Bloc ET à 4 entrées', NO4: 'Bloc NON-OU à 4 entrées', PRES: 'Capteur de présence', JOUR: 'Capteur de jour', TEMP: 'Capteur de tempête', CLIGN: 'Clignotant', MINUT: 'Bouton à minuterie', ON: 'Onduleur', CA: 'Changement automatique', MUR: 'Interrupteur mural', BTN: 'Bouton', PROX: 'Interrupteur de proximité', SOL: 'Panneau solaire', LV: 'Lampe', PORTE: 'Porte' },
-    etats: { MUR: ['éteint', 'allumé'], BTN: ['relâché', 'appuyé'], PROX: ['personne', 'quelqu’un'], PRES: ['personne', 'quelqu’un'], TEMP: ['temps calme', 'tempête'], MINUT: ['coupé', 'en cours'], SOL: ['nuit', 'jour'], JOUR: ['nuit', 'jour'], BAT: ['en panne', 'en marche'], LV: ['éteinte', 'allumée'], PORTE: ['ouverte', 'fermée'] } };
+  const TEXTES = { commande: 'commande', remise: 'Remise à zéro', secteur: 'Secteur', reserve: 'Réserve', noms: { ET: 'Bloc ET', NO: 'Bloc NON-OU', AB: 'Bloc A SANS B', ET3: 'Bloc ET à 3 entrées', ET4: 'Bloc ET à 4 entrées', NO4: 'Bloc NON-OU à 4 entrées', PRES: 'Capteur de présence', JOUR: 'Capteur de jour', TEMP: 'Capteur de tempête', CLIGN: 'Clignotant', MINUT: 'Bouton à minuterie', PAUTO: 'Capteur de porte automatique', GENE: 'Générateur infini', ON: 'Onduleur', CA: 'Changement automatique', MUR: 'Interrupteur mural', BTN: 'Bouton', PROX: 'Interrupteur de proximité', SOL: 'Panneau solaire', LV: 'Lampe', PORTE: 'Porte' },
+    etats: { MUR: ['éteint', 'allumé'], BTN: ['relâché', 'appuyé'], PROX: ['personne', 'quelqu’un'], PRES: ['personne', 'quelqu’un'], PAUTO: ['personne', 'quelqu’un'], TEMP: ['temps calme', 'tempête'], MINUT: ['coupé', 'en cours'], SOL: ['nuit', 'jour'], JOUR: ['nuit', 'jour'], BAT: ['en panne', 'en marche'], LV: ['éteinte', 'allumée'], PORTE: ['ouverte', 'fermée'] } };
   const impulsion = g => g === 'BTN' || g === 'MINUT'; // se relâche tout seul
+  const passant = (id, n, e) => !!e[n] !== (genre(id, n) === 'PAUTO'); // un interrupteur laisse-t-il passer le courant ?
   const genre = (id, n) => { const p = PORTES[id]; return p.inter[n] ? p.inter[n][4] || 'MUR' : n === 'P' ? 'BAT' : p.sources[n][2]; };
 
   // État du montage pour les entrées e ({ A: true, S: false… }). Les fils et les composants conduisent dans les deux sens, comme dans les données du jeu.
   // depart : état des composants juste avant, utile seulement aux montages à mémoire et au clignotant.
   function calculer(id, e, depart) {
-    const p = PORTES[id], inter = Object.keys(p.inter).filter(n => e[n]).map(n => [p.inter[n][2] || 'P', p.inter[n][3] || n]); let passe = depart || p.comp.map(() => false);
+    const p = PORTES[id], inter = Object.keys(p.inter).filter(n => passant(id, n, e)).map(n => [p.inter[n][2] || 'P', p.inter[n][3] || n]); let passe = depart || p.comp.map(() => false);
     const sources = Object.keys(p.sources || {}).concat('P').filter(n => !p.entrees.includes(n) || e[n]);
     for (let i = 0; i < 20; i++) {
       const s = new Set(sources);
@@ -124,11 +127,11 @@
     const lire = (s, C) => new C(Uint8Array.from(atob(s), k => k.charCodeAt(0)).buffer);
     const lumiere = k => new T.MeshBasicMaterial({ color: ton(k) });
     function matiere(o) {
-      const cle = o.m + '|' + o.t; if (mats[cle]) return mats[cle];
+      const cle = o.m + '|' + o.t + '|' + (o.teinte || ''); if (mats[cle]) return mats[cle];
       const fixe = { green1: 0x3dff45, green2: 0x3dff45, green3: 0x3dff45, lights_test2: 0xff3158, glowgradient_skinnedmat11: 0x3fd6ff, lights1_mat: 0xffffff, plaque: 0x14181a, powerindicator_mat: 0x3dff45, phong37: 0x5a1420, lightglowmat: 0x3fd6ff, unlit_mat1: 0x9fe8ff, redlight_mat: 0x3dffa0 }[o.m];
       if (o.m === 'glassrefractionmat') return mats[cle] = new T.MeshStandardMaterial({ color: ton(0x7fc4d8), roughness: .15, transparent: true, opacity: .45 });
       return mats[cle] = fixe ? lumiere(fixe) : o.m === 'metal' ? new T.MeshStandardMaterial({ color: ton(0xc81a1a), roughness: .4, metalness: .2 }) : o.m === 'lightoff_matt1' ? new T.MeshStandardMaterial({ color: ton(0x3a4c44), roughness: .3 })
-        : new T.MeshStandardMaterial({ map: o.t ? tex[o.t] : null, color: ton(o.t ? 0xffffff : 0x8890a0), roughness: .6, metalness: .1, side: T.DoubleSide });
+        : new T.MeshStandardMaterial({ map: o.t ? tex[o.t] : null, color: ton(o.teinte || (o.t ? 0xffffff : 0x8890a0)), roughness: .6, metalness: .1, side: T.DoubleSide });
     }
     // Chaque pièce existe en deux états : les morceaux du modèle prévus par le jeu pour « allumé » et « éteint ».
     const cas = n => /^(SUB1)?ConOn1_$|^SwitchON$|^Light$|^Green$|^LEDArray_On$|^DoorClose$/.test(n) ? 1 : /^(SUB1)?NotConOn1_$|^SwitchOFF$|^Light_Off$|^Red$|^LEDArray_Off$|^DoorOpen$/.test(n) ? 0 : /^ConON1_$/.test(n) ? 2 : null;
@@ -166,7 +169,7 @@
       etat = {}; for (const n of p.entrees) etat[n] = !!(depart && depart[n]);
       // Étiquette d'une pièce qu'on actionne : son nom, sa lettre s'il y en a une, son état.
       const actionnable = (n, g, nom, x, z) => { g.userData.entree = n; const b = etiquette('nom inter', x, 0, z); b.innerHTML = '<span></span> <em></em><i></i>'; b.children[0].textContent = nom; b.style.pointerEvents = 'none'; if (/^[A-D]$/.test(n) && /^(MUR|BTN)$/.test(genre(id, n))) { b.children[1].textContent = n; b.children[1].className = n; } else b.children[0].className = 'garde'; g.userData.etat = b.children[2]; };
-      for (const [n, x, z, k] of [['P', p.batx || -1.8, p.bat, 'BAT'], ...Object.entries(p.sources || {}).map(([n, q]) => [n, ...q])]) {
+      for (const [n, x, z, k] of [['P', p.batx || -1.8, p.bat, p.source || 'BAT'], ...Object.entries(p.sources || {}).map(([n, q]) => [n, ...q])]) {
         const g = piece(k), nom = txt.noms[k] ? txt.noms[k] : n === 'P' ? txt.secteur : txt.reserve; g.scale.setScalar(k === 'JOUR' ? 1 : k === 'SOL' ? .42 : p.sources && p.sources.R ? .42 : .5); pose(n, g, x, 0, z); if (p.entrees.includes(n)) actionnable(n, g, nom, x, z + .38); else etiquette('nom', x, 0, z + .38).textContent = nom; }
       for (const n of Object.keys(p.inter)) { const [x, z] = p.inter[n], k = genre(id, n), g = piece(k); pose(n, g, x, 0, z); actionnable(n, g, n === 'R' ? txt.remise : txt.noms[k], x, z + .24); }
       p.comp.forEach((k, i) => { pose(i + 1, piece(k[0]), k[1], 0, k[2]); const b = etiquette('nom', k[1], .5, k[2] - .1, true); b.textContent = txt.noms[k[0]]; if (p.roles) { b.style.whiteSpace = 'pre-line'; b.textContent = txt.roles && txt.roles[id] ? txt.roles[id][i] : p.roles[i]; } if (PRISES[k[0]]) { for (const c of ['a', 'b']) { const dx = PRISES[k[0]][c][0]; etiquette('cmd', k[1] + dx + (dx < 0 ? -.13 : .05), .02, k[2] + .32).textContent = c.toUpperCase(); } } else if (Array.isArray(k[5])) { etiquette('cmd', k[1] + .1, .02, k[2] + .36).textContent = txt.commande + ' A'; etiquette('cmd', k[1] + .36, .02, k[2] - .5).textContent = txt.commande + ' B'; } else if (!p.roles && k[5]) etiquette('cmd', k[1] + .1, .02, k[2] + .36).textContent = txt.commande; });
@@ -208,11 +211,11 @@
     function regler(e) {
       etat = { ...etat, ...e }; const p = PORTES[id]; res = calculer(id, etat, p.memoire || p.clignote ? memo : null); memo = p.clignote ? memo || res.passe : res.passe; // Pendant la pose, seuls les fils déjà posés portent du courant.
       if (lecon) { const pose = [...res.signaux].filter(q => ETAPES[id][q] < lecon.k || (ETAPES[id][q] === lecon.k && lecon.fait)), sorties = p.sorties.map(q => pose.includes(q[0])); res = { signaux: new Set(pose), passe: res.passe.map((v, i) => v && pose.includes(p.comp[i][3])), sorties, sortie: sorties[0] }; } const s = res.signaux;
-      for (const n of ['P', ...Object.keys(p.sources || {})]) pieces[n].userData.regler(s.has(n), s.has(n)); for (const n of p.entrees) { const g = pieces[n].userData; if (p.inter[n]) g.regler(!!etat[n], !!etat[n]); g.etat.textContent = etatDe(genre(id, n), etat[n]); }
+      for (const n of ['P', ...Object.keys(p.sources || {})]) pieces[n].userData.regler(s.has(n), s.has(n)); for (const n of p.entrees) { const g = pieces[n].userData; if (p.inter[n]) g.regler(passant(id, n, etat), passant(id, n, etat)); g.etat.textContent = etatDe(genre(id, n), etat[n]); }
       p.comp.forEach((k, i) => pieces[i + 1].userData.regler(res.passe[i], res.passe[i] && s.has(k[3])));
       p.sorties.forEach((q, i) => { const g = pieces['L' + (i || '')].userData; g.regler(res.sorties[i], res.sorties[i]); g.etat.textContent = etatDe(q[3], res.sorties[i]); });
       const teinte = (m, q) => m.color.copy(ton(s.has(q) ? ALIMENTE : COUPE));
-      fils.forEach(f => { teinte(f.mat, f.s); f.coule = s.has(f.s) && (!f.via || (/\d/.test(f.via) ? res.passe[f.via - 1] : !!etat[f.via])); }); boules.forEach(b => teinte(b.mat, b.s));
+      fils.forEach(f => { teinte(f.mat, f.s); f.coule = s.has(f.s) && (!f.via || (/\d/.test(f.via) ? res.passe[f.via - 1] : PORTES[id].inter[f.via] ? passant(id, f.via, etat) : !!etat[f.via])); }); boules.forEach(b => teinte(b.mat, b.s));
       options.surChangement && options.surChangement({ id, lecon: lecon ? lecon.k : null, entrees: { ...etat }, sorties: res.sorties, sortie: res.sortie }); sale = true;
     }
     // Un Bouton donne une impulsion : il se relâche tout seul.

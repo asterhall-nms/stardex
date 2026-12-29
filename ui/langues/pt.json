@@ -431,7 +431,6 @@
  "La lampe s’allume une seconde, s’éteint une seconde, et recommence.": "A lâmpada acende por um segundo, apaga por um segundo e recomeça.",
  "Un seul bloc suffit, sans boucle à câbler.": "Um único bloco basta, sem circuito em laço para ligar.",
  "Un appui allume la lampe pendant 30 secondes.": "Um toque acende a lâmpada por 30 segundos.",
- "Ici, l’attente est raccourcie : la lampe s’éteint au bout de 4 secondes.": "Aqui a espera é mais curta: a lâmpada apaga depois de 4 segundos.",
  "Allume seulement A et B : la lampe reste éteinte.": "Ligue só A e B: a lâmpada continua apagada.",
  "Allume aussi C : la lampe s’allume.": "Ligue C também: a lâmpada acende.",
  "Allume A, B et C : la lampe reste éteinte.": "Ligue A, B e C: a lâmpada continua apagada.",
@@ -447,5 +446,16 @@
  "Bloc d’essai. Pose-en deux l’un sur l’autre, le second tourné d’un demi-tour : le courant devrait passer si une seule des deux commandes est alimentée.": "Bloco de teste. Coloque dois, um sobre o outro, o segundo girado meia-volta: a energia deve passar se só um dos dois controles estiver alimentado.",
  "Capteur de créatures (essai)": "Sensor de criaturas (teste)",
  "Bloc d’essai. Le courant devrait passer quand une créature est proche.": "Bloco de teste. A energia deve passar quando há uma criatura por perto.",
- "Les deux blocs d’essai pourront disparaître d’une prochaine version : évite de bâtir dessus.": "Os dois blocos de teste podem sumir em uma próxima versão: evite depender deles."
+ "Les deux blocs d’essai pourront disparaître d’une prochaine version : évite de bâtir dessus.": "Os dois blocos de teste podem sumir em uma próxima versão: evite depender deles.",
+ "Le générateur alimente la lampe en continu.": "O gerador alimenta a lâmpada o tempo todo.",
+ "Il remplace un interrupteur : place-le sur le trajet du courant, ou relie-le à une commande. La distance se règle dans Startuner.": "Ele substitui um interruptor: coloque-o no caminho da energia ou ligue-o a um controle. A distância é ajustada no Startuner.",
+ "Ici, l’attente est raccourcie : la lampe s’éteint au bout de 4 secondes. La durée se règle dans Startuner.": "Aqui a espera é mais curta: a lâmpada apaga depois de 4 segundos. A duração é ajustada no Startuner.",
+ "Capteur de porte automatique": "Sensor de porta automática",
+ "La porte s’ouvre quand un joueur à pied est à moins de 2 mètres, puis se referme.": "A porta abre quando um jogador a pé está a menos de 2 metros e depois se fecha.",
+ "Relie l’autre prise de côté à la porte.": "Ligue a outra entrada lateral à porta.",
+ "Une porte électrique est fermée quand elle reçoit du courant : le capteur le coupe donc à ton approche. Pose-le près du sol, tout contre la porte. La distance se règle dans Startuner.": "Uma porta elétrica fica fechada quando recebe energia: por isso o sensor a corta quando você se aproxima. Coloque-o perto do chão, bem junto à porta. A distância é ajustada no Startuner.",
+ "Générateur infini": "Gerador infinito",
+ "Il alimente la base en continu, sans carburant ni soleil.": "Ele alimenta a base o tempo todo, sem combustível nem sol.",
+ "Relie le générateur à la lampe, ou au reste de ta base.": "Ligue o gerador à lâmpada ou ao resto da sua base.",
+ "Il remplace le secteur : aucune batterie ni aucun autre générateur n’est nécessaire.": "Ele substitui a rede: não é preciso bateria nem outro gerador."
 }

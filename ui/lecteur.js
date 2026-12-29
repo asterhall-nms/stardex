@@ -24,7 +24,7 @@ const Lecteur=(()=>{
   const q=s=>zone.querySelector(s),leg=vue.querySelector('.legende');q('.place').replaceWith(vue);
   const depart=k=>Object.fromEntries(P(k).entrees.map(n=>[n,!DEFIS[k]&&!creerPortes.impulsion(creerPortes.genre(k,n))]));
   let e={id,v:depart(id)},sorties=creerPortes.calculer(id,e.v).sorties,pas=null,joue=false,minuteur=0,attente=0,enCours=false,faits=[];
-  const nomE=n=>({SOL:$t`Panneau solaire`,PROX:$t`Proximité`,BAT:$t`Secteur`})[creerPortes.genre(e.id,n)]||(/^(PRES|JOUR|TEMP)$/.test(creerPortes.genre(e.id,n))?TX().noms[creerPortes.genre(e.id,n)]:n),etatE=(n,v)=>TX().etats[creerPortes.genre(e.id,n)][v?1:0];
+  const nomE=n=>({SOL:$t`Panneau solaire`,PROX:$t`Proximité`,BAT:$t`Secteur`})[creerPortes.genre(e.id,n)]||(/^(PRES|JOUR|TEMP|PAUTO)$/.test(creerPortes.genre(e.id,n))?TX().noms[creerPortes.genre(e.id,n)]:n),etatE=(n,v)=>TX().etats[creerPortes.genre(e.id,n)][v?1:0];
   const porte=i=>P(e.id).sorties[i][3]==='PORTE',nomS=i=>(porte(i)?$t`Porte`:$t`Lampe`)+(P(e.id).sorties.length>1?' '+(i+1):''),etatS=(i,v)=>TX().etats[P(e.id).sorties[i][3]][v?1:0];
   // Un cas : {v} règle les entrées, {p} appuie sur des Boutons à la suite, après {avant}, {} laisse tourner le montage.
   function cas(){const p=P(e.id),n=p.entrees;
@@ -32,6 +32,7 @@ const Lecteur=(()=>{
    if(p.memoire)return[{avant:'B',p:'A',t:$t`Un appui sur A : la lampe s’allume, et reste allumée.`},{avant:'A',p:'B',t:$t`Un appui sur B : la lampe s’éteint, et reste éteinte.`}];
    if(e.id==='bloc-minuterie')return[{avant:'',p:'A',t:$t`Un appui : la lampe s’allume, puis s’éteint au bout de 30 secondes.`}];
    if(e.id==='bloc-clignotant')return[{t:$t`Le bloc laisse passer le courant, le coupe, et ainsi de suite.`}];
+   if(!n.length&&!p.clignote)return[{t:$t`Le générateur alimente la lampe en continu.`}];
    if(p.clignote)return[{t:$t`L’Onduleur se coupe, se rallume, et ainsi de suite : la lampe clignote.`}];
    return Array.from({length:1<<n.length},(_,k)=>({v:Object.fromEntries(n.map((x,i)=>[x,!!(k>>(n.length-1-i)&1)]))}))}
   const joues=()=>{const j=P(e.id).joues;return j?j.map(s=>({v:Object.fromEntries(P(e.id).entrees.map(n=>[n,s.includes(n)]))})):e.id==='secours'||P(e.id).entrees.includes('S')&&P(e.id).entrees.length===1?cas().reverse():cas()},nf=()=>MONTAGES[e.id][2].length,total=()=>1+nf()+joues().length;
