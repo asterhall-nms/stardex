@@ -1,5 +1,37 @@
 # Nouveautés
 
+## 1.3.1
+
+### English
+
+- Stardex and its updates now live on the Asterhall page on GitHub. If you still have version 1.3.0 or older, download this one yourself, just this once: the next ones will install from “Updates” again.
+- The pages of our mods now have a button to download them.
+- The Automatic door sensor of Asterhall Circuits has been confirmed in game.
+
+### Français
+
+- Stardex et ses mises à jour sont maintenant sur la page Asterhall de GitHub. Si tu as encore la version 1.3.0 ou une plus ancienne, télécharge celle-ci toi-même, juste cette fois : les suivantes s'installeront de nouveau depuis « Mises à jour ».
+- Les pages de nos mods ont maintenant un bouton pour les télécharger.
+- Le Capteur de porte automatique d'Asterhall Circuits est confirmé en jeu.
+
+### Español
+
+- Stardex y sus actualizaciones están ahora en la página de Asterhall en GitHub. Si aún tienes la versión 1.3.0 o una anterior, descarga esta tú mismo, solo por esta vez: las siguientes volverán a instalarse desde «Actualizaciones».
+- Las páginas de nuestros mods tienen ahora un botón para descargarlos.
+- El Sensor de puerta automática de Asterhall Circuits está confirmado en el juego.
+
+### Português
+
+- O Stardex e suas atualizações agora ficam na página da Asterhall no GitHub. Se você ainda tem a versão 1.3.0 ou uma anterior, baixe esta manualmente, só desta vez: as próximas voltarão a ser instaladas em “Atualizações”.
+- As páginas dos nossos mods agora têm um botão para baixá-los.
+- O Sensor de porta automática do Asterhall Circuits foi confirmado no jogo.
+
+### Deutsch
+
+- Stardex und seine Updates sind jetzt auf der Asterhall-Seite bei GitHub. Wenn du noch Version 1.3.0 oder eine ältere hast, lade diese hier einmalig selbst herunter: Die nächsten installierst du wieder über „Updates“.
+- Die Seiten unserer Mods haben jetzt einen Knopf zum Herunterladen.
+- Der Sensor für automatische Tür von Asterhall Circuits ist im Spiel bestätigt.
+
 ## 1.3.0
 
 ### English

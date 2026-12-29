@@ -1,6 +1,6 @@
 # Stardex, le compagnon de No Man's Sky
 
-**English:** double-click `Stardex.exe`. It follows the language of Windows. More: https://github.com/clement669/stardex
+**English:** double-click `Stardex.exe`. It follows the language of Windows. More: https://github.com/asterhall-nms/stardex
 
 Double-clique sur `Stardex.exe` : il n'y a rien à installer. Stardex lit la liste de tes mods, et n'écrit jamais dans ta partie, dans tes mods ni dans le jeu.
 

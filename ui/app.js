@@ -77,7 +77,7 @@ const PAGES={
   Lecteur.creer(z.querySelector('.lecteur'),GROUPES_M[g][1],{id,surChoix:k=>{history.replaceState(null,'','#portes/'+k);retenir('portes/'+k);document.title=MONTAGES[k][0]+' · Stardex'}});return MONTAGES[id][0]},
  wiki(z,id){
   const w=wiki(id);if(!w)return PAGES.accueil(z);const m=installe(w);
-  z.innerHTML=`<div class="titre">${vignette(w)}<h1>${w.titre}</h1>${m?`<span class="tag ok">${m.actif?$t`Installé`:$t`Installé, désactivé`}</span>`:''}</div><p class="sous">${w.resume}</p><div class="article">${w.bientot&&!m?`<div class="avis">${ic('info-circle')}<p>${$t`Ce mod n’est pas encore proposé au téléchargement. Tu peux déjà découvrir comment il fonctionne.`}</p></div>`:''}</div>`;
+  z.innerHTML=`<div class="titre">${vignette(w)}<h1>${w.titre}</h1>${m?`<span class="tag ok">${m.actif?$t`Installé`:$t`Installé, désactivé`}</span>`:''}</div><p class="sous">${w.resume}</p><div class="article">${!w.noms||m?'':w.depot?`<p><a class="btn go" href="https://github.com/${w.depot}/releases/latest" target="_blank" rel="noopener">${ic('external-link')}${$t`Télécharger ${w.titre}`}</a></p>`:`<div class="avis">${ic('info-circle')}<p>${$t`Ce mod n’est pas encore proposé au téléchargement. Tu peux déjà découvrir comment il fonctionne.`}</p></div>`}</div>`;
   const a=z.querySelector('.article');for(const[g,x,y,t]of w.blocs)BLOCS_WIKI[g](a,x,y,t);return w.titre},
  reglages(z){
   z.innerHTML=`<h1>${$t`Réglages`}</h1><div class="regl"><section class="carte"><h2>${$t`Apparence`}</h2><div class="seg" role="group" aria-label="${$t`Thème`}">${[['auto',$t`Comme Windows`],['clair',$t`Clair`],['sombre',$t`Sombre`]].map(([k,n])=>`<button data-theme-choix="${k}" aria-pressed="${etat.theme===k}">${n}</button>`).join('')}</div></section>

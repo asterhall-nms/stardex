@@ -194,6 +194,7 @@ The name, the author and the settings of the mod are in nmsMCM_infos.txt.
   @info.de Der Strom wird unterbrochen, wenn ein Spieler zu Fuß auf einer der beiden Seiten näher als 3 Meter ist: Die Tür öffnet sich. Setze ihn in Bodennähe direkt an die Tür.
   @image bloc-porte.webp
   @circuit bloc-porte
+  @tested
 
 @block U_CG_GENE
   @name Infinite generator
@@ -263,11 +264,11 @@ The name, the author and the settings of the mod are in nmsMCM_infos.txt.
 @point.pt Um bloco sem entradas no jogo? O mod não está sendo lido primeiro. O jogo parece limitar o número de peças que podem se encaixar, e um mod de construção grande como o Eucli-ea pode ocupar todo o espaço.
 @point.de Ein Block ohne Anschlüsse im Spiel? Die Mod wird nicht zuerst gelesen. Das Spiel scheint die Zahl der Teile zu begrenzen, die einrasten können, und eine große Bau-Mod wie Eucli-ea kann den ganzen Platz belegen.
 
-@point Only the logic of the AND block and of the NOR block has been confirmed in game. The other blocks, the symbols and the colours still need testing.
-@point.fr Seuls la logique du Bloc ET et celle du Bloc NON-OU ont été confirmées en jeu. Les autres blocs, les symboles et les couleurs restent à essayer.
-@point.es Solo se ha confirmado en el juego la lógica del Bloque Y y la del Bloque NO-O. Faltan por probar los demás bloques, los símbolos y los colores.
-@point.pt Só a lógica do Bloco E e a do Bloco NÃO-OU foi confirmada no jogo. Os outros blocos, os símbolos e as cores ainda precisam ser testados.
-@point.de Im Spiel bestätigt ist nur die Logik des UND-Blocks und des NICHT-ODER-Blocks. Die anderen Blöcke, die Symbole und die Farben sind noch zu testen.
+@point The AND block, the NOR block and the Automatic door sensor have been confirmed in game. The other blocks, the symbols and the colours still need testing.
+@point.fr Le Bloc ET, le Bloc NON-OU et le Capteur de porte automatique ont été confirmés en jeu. Les autres blocs, les symboles et les couleurs restent à essayer.
+@point.es Se han confirmado en el juego el Bloque Y, el Bloque NO-O y el Sensor de puerta automática. Faltan por probar los demás bloques, los símbolos y los colores.
+@point.pt O Bloco E, o Bloco NÃO-OU e o Sensor de porta automática foram confirmados no jogo. Os outros blocos, os símbolos e as cores ainda precisam ser testados.
+@point.de Im Spiel bestätigt sind der UND-Block, der NICHT-ODER-Block und der Sensor für automatische Tür. Die anderen Blöcke, die Symbole und die Farben sind noch zu testen.
 
 @point The range of the sensors and the times can be changed in Startuner. A setting applies to all the blocks of the same type.
 @point.fr La portée des capteurs et les durées se règlent dans Startuner. Un réglage vaut pour tous les blocs du même type.
