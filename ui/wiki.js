@@ -1,11 +1,11 @@
-// Le wiki. Une page = {id, groupe, titre, icone ou image, resume, bientot (mod pas encore en ligne), blocs}.
+// Le wiki. Une page = {id, groupe, titre, icone ou image, resume, depot (où télécharger le mod ; sans lui, la page dit qu'il n'est pas encore proposé), blocs}.
 // Un bloc = [genre, contenu] : t texte, h titre, l liste, e étapes numérotées, a avertissement, note, montage, visite, chantiers, facture, pieces, outil, lien.
 const GROUPES=['Nos mods','Autres mods','Nos outils','Le jeu'];
 const WIKI=[
 // Nos mods : leur texte vient de leur propre fichier (voir fiches.js). noms : pour reconnaître une version installée qui n'en a pas encore.
-{id:'blocs-logiques',groupe:'Nos mods',fiche:true,noms:['Asterhall Circuits','Logic Blocks','Blocs Logiques'],bientot:true},
-{id:'chantiers-express',groupe:'Nos mods',fiche:true,noms:['Express Works','Chantiers Express'],bientot:true},
-{id:'no-mans-bill',groupe:'Nos mods',fiche:true,noms:["No Man's Bill"]},
+{id:'blocs-logiques',groupe:'Nos mods',fiche:true,noms:['Asterhall Circuits','Logic Blocks','Blocs Logiques'],depot:'asterhall-nms/asterhall-circuits'},
+{id:'chantiers-express',groupe:'Nos mods',fiche:true,noms:['Express Works','Chantiers Express'],depot:'asterhall-nms/chantiers-express'},
+{id:'no-mans-bill',groupe:'Nos mods',fiche:true,noms:["No Man's Bill"],depot:'asterhall-nms/no-mans-bill'},
 {id:'starwright',groupe:'Nos outils',titre:'Starwright',logo:'starwright',resume:'Modifier sa partie sans risque : objets, vaisseaux, équipements.',blocs:[
  ['t','Starwright ouvre ta dernière sauvegarde et la montre avec les images du jeu. Rien n’est écrit tant que tu n’enregistres pas.'],
  ['visite',[['v-construire',[13.9,1,18.3,4.2],'Vérifie ta partie','La plus récente s’ouvre toute seule. Ce menu permet d’en choisir une autre.'],['v-construire',[44.9,8.8,29.5,5.2],'Choisis un type de vaisseau','Ici, on part d’un chasseur.'],['v-construire',[68.6,16,29.6,84],'Assemble ses pièces','Fuselage, ailes, propulseur : chaque clic change l’aperçu.'],['v-construire',[18.9,69.4,48.3,11.9],'Dis où l’envoyer','Les pièces arrivent dans l’inventaire choisi. Tu assembles ensuite le vaisseau à une station spatiale.'],['v-equipement',[38.7,32.8,11.7,5.3],'Équipe-le en un clic','« Équiper au mieux » choisit les technologies, leurs modules et leur place.'],['v-equipement',[18.9,23,79.3,8.2],'Regarde avant d’accepter','L’aperçu dit ce qui change. « Appliquer » le garde, « Revenir » l’annule.']]],

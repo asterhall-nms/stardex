@@ -9,9 +9,9 @@ namespace Stardex;
 /// <summary>Cherche une version plus récente sur GitHub, la contrôle, puis remplace les fichiers de l'application.</summary>
 public static partial class MiseAJour
 {
-    // Le dépôt doit rejoindre l'organisation asterhall-nms : GitHub redirigera la recherche, mais donnera des téléchargements à la nouvelle adresse.
-    const string Depot = "clement669/stardex";
-    static readonly string[] Depots = [Depot, "asterhall-nms/stardex"];
+    // Le dépôt a rejoint l'organisation asterhall-nms : on cherche là, et un téléchargement à l'ancienne adresse reste accepté.
+    const string Depot = "asterhall-nms/stardex";
+    static readonly string[] Depots = [Depot, "clement669/stardex"];
     const long Limite = 250L << 20;
     public static string Version { get; } = typeof(MiseAJour).Assembly.GetName().Version!.ToString(3);
 
